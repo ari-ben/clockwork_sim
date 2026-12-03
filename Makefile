@@ -3,9 +3,10 @@
 # never drift apart.
 
 UV ?= uv
+MARKDOWNLINT ?= npx --yes markdownlint-cli2@0.23.2
 SRC := src tests
 
-.PHONY: help sync lint format format-check typecheck test cov check clean
+.PHONY: help sync lint lint-md format format-check typecheck test cov check clean
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-13s %s\n", $$1, $$2}'
@@ -15,6 +16,9 @@ sync:  ## Create/update .venv from uv.lock (all extras + dev tools)
 
 lint:  ## Ruff lint
 	$(UV) run ruff check $(SRC)
+
+lint-md:  ## markdownlint on all Markdown files (needs Node.js)
+	$(MARKDOWNLINT) "**/*.md"
 
 format:  ## Ruff format (rewrites files)
 	$(UV) run ruff format $(SRC)
@@ -32,7 +36,7 @@ test:  ## Pytest
 cov:  ## Pytest with branch coverage report
 	$(UV) run pytest --cov --cov-report=term-missing
 
-check: sync format-check lint typecheck cov  ## Everything CI runs
+check: sync format-check lint lint-md typecheck cov  ## Everything CI runs
 
 clean:  ## Remove caches and build outputs
 	rm -rf .pytest_cache .ruff_cache .coverage htmlcov dist build

@@ -1,9 +1,9 @@
 # clockwork_sim
 
 Educational, cycle-accurate hardware simulation in pure Python: describe
-microarchitecture as modules, latency-typed signals and clocks, simulate cycle by
-cycle, trace, and visualize. A readable reference model and executable spec for a
-later production port.
+microarchitecture as modules, latency-typed signals and clocks, simulate cycle
+by cycle, trace, and visualize. A readable reference model and executable spec
+for a later production port.
 
 ## Status
 
@@ -33,14 +33,14 @@ pip install "clockwork_sim[all]"           # everything, including example CLIs
 
 ## Development
 
-Requires [uv](https://docs.astral.sh/uv/). It installs the pinned Python version
-itself.
+Requires [uv](https://docs.astral.sh/uv/), which installs the pinned Python
+version itself, and Node.js for the Markdown check.
 
 ```bash
 git clone https://github.com/ari-ben/clockwork_sim
 cd clockwork_sim
 make sync     # create .venv with all extras and dev tools, from uv.lock
-make check    # format check, lint, strict type check, tests with coverage
+make check    # format, lint (Python + Markdown), types, tests + coverage
 make help     # all targets
 ```
 
