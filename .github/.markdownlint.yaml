@@ -1,5 +1,5 @@
 # Files here are GitHub templates. A pull request body is shown under the pull
 # request title, which serves as its heading, so a template must not start
-# with its own top-level heading.
-config:
-  MD041: false
+# with its own top-level heading. All other rules come from the root config.
+
+MD041: false

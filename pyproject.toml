@@ -38,6 +38,7 @@ dev = [
     "pyright>=1.1.380",
     "ruff>=0.8",
     "pandas-stubs>=2.2",
+    "rumdl>=0.3.10",
 ]
 
 [build-system]

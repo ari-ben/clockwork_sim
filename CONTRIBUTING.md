@@ -55,10 +55,12 @@ implements them.
 | `make test` / `make cov` | Pytest, without / with branch coverage |
 | `make check` | All of the above, as CI runs it |
 
-`make lint-md` runs markdownlint-cli2 through `npx`, so it needs Node.js but no
-separate install. Its rules are in `.markdownlint-cli2.yaml`, which the VS Code
-"markdownlint" extension also reads. Fix warnings rather than suppressing them;
-configure a rule only where the fix is impossible, and say why in the config.
+`make lint-md` runs [rumdl](https://github.com/rvben/rumdl), a Markdown linter
+installed by `make sync` like the other dev tools. Its rules are in
+`.markdownlint.yaml`, which the VS Code "markdownlint" extension also reads; if
+the two ever disagree, CI is the source of truth. Fix warnings rather than
+suppressing them; configure a rule only where the fix is impossible, and say why
+in the config.
 
 ## Dependencies
 

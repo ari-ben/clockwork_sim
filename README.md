@@ -33,8 +33,8 @@ pip install "clockwork_sim[all]"           # everything, including example CLIs
 
 ## Development
 
-Requires [uv](https://docs.astral.sh/uv/), which installs the pinned Python
-version itself, and Node.js for the Markdown check.
+Requires [uv](https://docs.astral.sh/uv/). It installs the pinned Python
+version itself.
 
 ```bash
 git clone https://github.com/ari-ben/clockwork_sim
