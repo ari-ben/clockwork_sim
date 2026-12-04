@@ -1,4 +1,4 @@
-"""Import one module while allowing only the standard library.
+"""Import one module and report every non-stdlib module it pulled in.
 
 Run as a script in a fresh, isolated interpreter by
 ``tests/test_dependencies.py``::
@@ -8,10 +8,10 @@ Run as a script in a fresh, isolated interpreter by
         --optional-layer clockwork_sim.analysis \\
         --optional-layer clockwork_sim.export
 
-It installs an import hook that refuses every top-level module that is neither
-in the standard library nor the package itself, and every optional layer of
-the package, then imports the module. A refused import raises ``ImportError``
-and the script exits non-zero with the traceback on stderr.
+It records which modules are already loaded, imports the module, and looks at
+what is new in ``sys.modules``. Each new module must be in the standard library
+or in the package itself, and must not be one of the package's optional
+layers. Every violation is printed to stderr and the script exits with 1.
 
 A fresh interpreter is required: inside the pytest process, modules already
 imported by pytest or by other tests would hide a violation.
@@ -19,11 +19,8 @@ imported by pytest or by other tests would hide a violation.
 
 import argparse
 import importlib
-import importlib.abc
 import sys
-from collections.abc import Sequence
-from importlib.machinery import ModuleSpec
-from types import ModuleType
+from collections.abc import Iterable, Sequence
 
 
 def is_optional(name: str, optional_layers: Sequence[str]) -> bool:
@@ -31,29 +28,55 @@ def is_optional(name: str, optional_layers: Sequence[str]) -> bool:
     return any(name == layer or name.startswith(layer + ".") for layer in optional_layers)
 
 
-class StdlibOnly(importlib.abc.MetaPathFinder):
-    """Import hook that refuses non-stdlib modules and the optional layers."""
+def is_stdlib(top_level: str) -> bool:
+    """True if ``top_level`` is a standard-library module.
 
-    def __init__(self, package: str, optional_layers: Sequence[str]) -> None:
-        self.allowed = set(sys.stdlib_module_names) | {package}
-        self.optional_layers = tuple(optional_layers)
-
-    def find_spec(
-        self,
-        fullname: str,
-        path: Sequence[str] | None,
-        target: ModuleType | None = None,
-    ) -> ModuleSpec | None:
-        if fullname.split(".")[0] not in self.allowed:
-            raise ImportError(f"core imported non-stdlib module {fullname!r}")
-        if is_optional(fullname, self.optional_layers):
-            raise ImportError(f"core imported optional layer {fullname!r}")
-        return None  # Not refused: let the normal finders locate it.
+    ``sys.stdlib_module_names`` omits ``_sysconfigdata_*``, a platform-specific
+    module generated at build time that ``sysconfig`` loads.
+    """
+    return top_level in sys.stdlib_module_names or top_level.startswith("_sysconfigdata_")
 
 
-def main(argv: Sequence[str] | None = None) -> None:
+def violation(name: str, package: str, optional_layers: Sequence[str]) -> str | None:
+    """Why the core may not import module ``name``, or None if it may."""
+    top_level = name.split(".")[0]
+    if not is_stdlib(top_level) and top_level != package:
+        return f"core imported non-stdlib module {top_level!r}"
+    for layer in optional_layers:
+        if is_optional(name, [layer]):
+            return f"core imported optional layer {layer!r}"
+    return None
+
+
+def violations(names: Iterable[str], package: str, optional_layers: Sequence[str]) -> list[str]:
+    """The distinct violations among ``names``, sorted."""
+    found = {violation(name, package, optional_layers) for name in names}
+    return sorted(message for message in found if message is not None)
+
+
+def check(module: str, package: str, optional_layers: Sequence[str]) -> list[str]:
+    """Import ``module`` and return the violations it caused."""
+    already_loaded = set(sys.modules)
+    problems: list[str] = []
+    try:
+        importlib.import_module(module)
+    except ModuleNotFoundError as error:
+        # A forbidden module that is not installed: report it in the guard's
+        # terms. Anything else (e.g. a typo in the package's own module names)
+        # is a real error and keeps Python's message.
+        missing = error.name
+        reason = None if missing is None else violation(missing, package, optional_layers)
+        if reason is None:
+            raise
+        problems.append(f"{reason} (could not be imported)")
+    newly_loaded = set(sys.modules) - already_loaded
+    problems += violations(newly_loaded, package, optional_layers)
+    return sorted(set(problems))
+
+
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Import one module while allowing only the standard library."
+        description="Import one module and report every non-stdlib module it pulled in."
     )
     parser.add_argument("module", help="module to import, e.g. clockwork_sim.core")
     parser.add_argument("--package", required=True, help="the package's own name")
@@ -73,9 +96,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     sys.path[:0] = args.path
-    sys.meta_path.insert(0, StdlibOnly(args.package, args.optional_layers))
-    importlib.import_module(args.module)
+    problems = check(args.module, args.package, args.optional_layers)
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -148,22 +148,13 @@ def test_discovery_skips_optional_layers(tmp_path: Path) -> None:
     ]
 
 
-@pytest.mark.parametrize(
-    ("core_source", "expected_error"),
-    [
-        ("import json\n", None),
-        ("import thirdparty\n", "non-stdlib module 'thirdparty'"),
-        (f"import {FAKE}.analysis\n", f"optional layer '{FAKE}.analysis'"),
-        (f"from {FAKE}.export import vcd\n", f"optional layer '{FAKE}.export'"),
-    ],
-)
-def test_guard_blocks_non_stdlib_and_optional_layers(
-    tmp_path: Path, core_source: str, expected_error: str | None
-) -> None:
+def _guard_fake_core(tmp_path: Path, core_source: str) -> subprocess.CompletedProcess[str]:
+    """Build the fake package with ``core_source`` as its core module and guard it."""
     _write(
         tmp_path,
         {
             "thirdparty.py": "",
+            "otherparty.py": "",
             f"{FAKE}/__init__.py": "",
             f"{FAKE}/core.py": core_source,
             f"{FAKE}/analysis/__init__.py": "",
@@ -171,9 +162,49 @@ def test_guard_blocks_non_stdlib_and_optional_layers(
             f"{FAKE}/export/vcd.py": "",
         },
     )
-    result = import_in_guarded_interpreter(f"{FAKE}.core", FAKE, FAKE_LAYERS, path=tmp_path)
-    if expected_error is None:
-        assert result.returncode == 0, result.stderr
-    else:
-        assert result.returncode != 0
-        assert expected_error in result.stderr
+    return import_in_guarded_interpreter(f"{FAKE}.core", FAKE, FAKE_LAYERS, path=tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("core_source", "expected"),
+    [
+        ("import json\nimport collections.abc\n", []),
+        # sysconfig loads _sysconfigdata_*, which sys.stdlib_module_names omits.
+        ("import sysconfig\nsysconfig.get_config_vars()\n", []),
+        ("import thirdparty\n", ["core imported non-stdlib module 'thirdparty'"]),
+        (f"import {FAKE}.analysis\n", [f"core imported optional layer '{FAKE}.analysis'"]),
+        (f"from {FAKE}.export import vcd\n", [f"core imported optional layer '{FAKE}.export'"]),
+        (
+            "import notinstalled\n",
+            ["core imported non-stdlib module 'notinstalled' (could not be imported)"],
+        ),
+        (
+            # Every violation is reported, not just the first.
+            f"import thirdparty\nimport otherparty\nimport {FAKE}.analysis\n",
+            [
+                "core imported non-stdlib module 'otherparty'",
+                "core imported non-stdlib module 'thirdparty'",
+                f"core imported optional layer '{FAKE}.analysis'",
+            ],
+        ),
+        (
+            # Violations found before a missing module are kept.
+            "import thirdparty\nimport notinstalled\n",
+            [
+                "core imported non-stdlib module 'notinstalled' (could not be imported)",
+                "core imported non-stdlib module 'thirdparty'",
+            ],
+        ),
+    ],
+)
+def test_guard_reports_violations(tmp_path: Path, core_source: str, expected: list[str]) -> None:
+    result = _guard_fake_core(tmp_path, core_source)
+    assert result.stderr.splitlines() == expected
+    assert result.returncode == (1 if expected else 0)
+
+
+def test_guard_keeps_pythons_error_for_a_missing_own_module(tmp_path: Path) -> None:
+    # A typo in the package's own module names is not a dependency violation.
+    result = _guard_fake_core(tmp_path, f"import {FAKE}.typo\n")
+    assert result.returncode != 0
+    assert f"ModuleNotFoundError: No module named '{FAKE}.typo'" in result.stderr
