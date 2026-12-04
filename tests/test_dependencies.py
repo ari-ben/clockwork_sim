@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pytest
 
-from stdlib_guard import is_optional
+from stdlib_guard import optional_layer_of
 
 PACKAGE = "clockwork_sim"
 
@@ -64,7 +64,7 @@ def discover_core_modules(
         if parts[-1] == "__init__":
             parts = parts[:-1]
         name = ".".join((package, *parts))
-        if not is_optional(name, optional_layers):
+        if optional_layer_of(name, optional_layers) is None:
             found.append(name)
     return sorted(found)
 

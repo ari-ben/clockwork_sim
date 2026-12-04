@@ -23,9 +23,15 @@ import sys
 from collections.abc import Iterable, Sequence
 
 
-def is_optional(name: str, optional_layers: Sequence[str]) -> bool:
-    """True if ``name`` is an optional layer or a module inside one."""
-    return any(name == layer or name.startswith(layer + ".") for layer in optional_layers)
+def optional_layer_of(name: str, optional_layers: Sequence[str]) -> str | None:
+    """The optional layer that is or contains module ``name``, or None.
+
+    Layers never nest, so at most one matches.
+    """
+    for layer in optional_layers:
+        if name == layer or name.startswith(layer + "."):
+            return layer
+    return None
 
 
 def is_stdlib(top_level: str) -> bool:
@@ -42,9 +48,9 @@ def violation(name: str, package: str, optional_layers: Sequence[str]) -> str | 
     top_level = name.split(".")[0]
     if not is_stdlib(top_level) and top_level != package:
         return f"core imported non-stdlib module {top_level!r}"
-    for layer in optional_layers:
-        if is_optional(name, [layer]):
-            return f"core imported optional layer {layer!r}"
+    layer = optional_layer_of(name, optional_layers)
+    if layer is not None:
+        return f"core imported optional layer {layer!r}"
     return None
 
 
