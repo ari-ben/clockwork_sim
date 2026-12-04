@@ -51,6 +51,8 @@ packages = ["src/clockwork_sim"]
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Lets tests import helpers that live in tests/, such as stdlib_guard.
+pythonpath = ["tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
 filterwarnings = ["error"]
@@ -91,6 +93,7 @@ ban-relative-imports = "parents"
 # ---------------------------------------------------------------- pyright
 [tool.pyright]
 include = ["src", "tests"]
+extraPaths = ["tests"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."

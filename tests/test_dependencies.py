@@ -9,58 +9,44 @@ trace layer (pandas, numpy) from the package ``__init__``.
 
 The test needs no editing as the package grows:
 
-- core modules are discovered by walking the package, so a new module is
-  checked as soon as it exists;
+- core modules are discovered from the source tree, so a new module is checked
+  as soon as it exists;
 - the allowlist is the interpreter's own ``sys.stdlib_module_names`` plus
   ``clockwork_sim``, so a new dependency in an extra needs no change here.
 
-Each module is imported in a fresh interpreter, so modules already imported by
-pytest or by other tests cannot hide a violation.
+Each module is imported by ``tests/stdlib_guard.py`` in a fresh, isolated
+interpreter, so modules already imported by pytest or by other tests cannot
+hide a violation.
 """
 
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-import clockwork_sim
+from stdlib_guard import is_optional
 
 PACKAGE = "clockwork_sim"
 
 # Subpackages that may use third-party packages. The core must not import them.
 OPTIONAL_LAYERS = (f"{PACKAGE}.analysis", f"{PACKAGE}.export")
 
-# Installed in the child interpreter before the module under test is imported.
-# It refuses every top-level module that is neither in the standard library nor
-# the package itself, and every optional layer of the package.
-_GUARD = """
-import importlib.abc
-import sys
-
-ALLOWED = set(sys.stdlib_module_names) | {{{package!r}}}
-OPTIONAL_LAYERS = {optional_layers!r}
+# The import guard, run as a script in a fresh interpreter per module.
+GUARD_SCRIPT = Path(__file__).with_name("stdlib_guard.py")
 
 
-class StdlibOnly(importlib.abc.MetaPathFinder):
-    def find_spec(self, name, path=None, target=None):
-        if name.split(".")[0] not in ALLOWED:
-            raise ImportError(f"core imported non-stdlib module {{name!r}}")
-        if name in OPTIONAL_LAYERS or name.startswith(
-            tuple(layer + "." for layer in OPTIONAL_LAYERS)
-        ):
-            raise ImportError(f"core imported optional layer {{name!r}}")
-        return None
+def package_dir(package: str) -> Path:
+    """The package's source folder, found without importing the package.
 
-
-sys.meta_path.insert(0, StdlibOnly())
-import {module}
-"""
-
-
-def is_optional(name: str, optional_layers: tuple[str, ...]) -> bool:
-    """True if ``name`` is an optional layer or a module inside one."""
-    return any(name == layer or name.startswith(layer + ".") for layer in optional_layers)
+    Importing it here would run its ``__init__`` inside pytest, so a forbidden
+    import would fail test collection instead of being reported by the guard.
+    """
+    spec = importlib.util.find_spec(package)
+    assert spec is not None
+    assert spec.submodule_search_locations is not None
+    return Path(next(iter(spec.submodule_search_locations)))
 
 
 def discover_core_modules(
@@ -84,13 +70,15 @@ def discover_core_modules(
 
 
 def import_in_guarded_interpreter(
-    module: str, package: str, optional_layers: tuple[str, ...], pythonpath: str | None = None
+    module: str, package: str, optional_layers: tuple[str, ...], path: Path | None = None
 ) -> subprocess.CompletedProcess[str]:
-    code = _GUARD.format(package=package, optional_layers=optional_layers, module=module)
-    env = None if pythonpath is None else {"PYTHONPATH": pythonpath}
-    return subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True, check=False, env=env
-    )
+    """Import ``module`` through ``stdlib_guard.py`` in a fresh, isolated interpreter."""
+    command = [sys.executable, "-I", str(GUARD_SCRIPT), module, "--package", package]
+    for layer in optional_layers:
+        command += ["--optional-layer", layer]
+    if path is not None:
+        command += ["--path", str(path)]
+    return subprocess.run(command, capture_output=True, text=True, check=False)
 
 
 # ----------------------------------------------------------------------------
@@ -99,7 +87,7 @@ def import_in_guarded_interpreter(
 
 @pytest.mark.parametrize(
     "module",
-    discover_core_modules(PACKAGE, Path(clockwork_sim.__file__).parent, OPTIONAL_LAYERS),
+    discover_core_modules(PACKAGE, package_dir(PACKAGE), OPTIONAL_LAYERS),
 )
 def test_core_module_imports_stdlib_only(module: str) -> None:
     result = import_in_guarded_interpreter(module, PACKAGE, OPTIONAL_LAYERS)
@@ -115,6 +103,8 @@ def test_package_declares_no_runtime_dependencies() -> None:
 
 def test_version_matches_package_metadata() -> None:
     from importlib.metadata import version
+
+    import clockwork_sim
 
     assert clockwork_sim.__version__ == version(PACKAGE)
 
@@ -181,9 +171,7 @@ def test_guard_blocks_non_stdlib_and_optional_layers(
             f"{FAKE}/export/vcd.py": "",
         },
     )
-    result = import_in_guarded_interpreter(
-        f"{FAKE}.core", FAKE, FAKE_LAYERS, pythonpath=str(tmp_path)
-    )
+    result = import_in_guarded_interpreter(f"{FAKE}.core", FAKE, FAKE_LAYERS, path=tmp_path)
     if expected_error is None:
         assert result.returncode == 0, result.stderr
     else:
