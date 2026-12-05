@@ -44,6 +44,9 @@ make check    # format, lint (Python + Markdown), types, tests + coverage
 make help     # all targets
 ```
 
+Optional: in VS Code, the Python (Pylance), Ruff and markdownlint extensions
+read the same settings and show these warnings while you edit.
+
 CI runs `make check` on Python 3.12 and 3.13. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
