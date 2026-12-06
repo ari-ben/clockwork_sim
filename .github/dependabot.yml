@@ -10,8 +10,8 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "06:00"
-      timezone: "Asia/Jerusalem"
+      time: "04:00"
+      timezone: "UTC"
     groups:
       # One pull request per week for all of them, instead of one per package.
       python:
@@ -25,8 +25,8 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "06:00"
-      timezone: "Asia/Jerusalem"
+      time: "04:00"
+      timezone: "UTC"
     groups:
       actions:
         patterns: ["*"]
