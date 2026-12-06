@@ -31,3 +31,32 @@ first. In short:
   corrections, and deletes it from `_incoming/` in the same change.
 - The earlier prototype's code is on the orphan `legacy` branch
   (`git fetch origin legacy`). It is reference only and is never merged.
+
+## Review guidelines
+
+For AI reviewers of pull requests (Codex reads this section). The maintainer
+reviews design and intent; your job is to catch what slips past that.
+
+Report only real defects, at P0 or P1 severity:
+
+- **Correctness:** code that does not do what the pull request says, breaks
+  existing behaviour, or fails on an input the code accepts.
+- **Simulation semantics:** anything that changes timing, signal values, write
+  or retention rules, or execution order without an accepted ADR.
+- **Missing tests** for a new code path, including error and guard paths.
+- **Docs that contradict the code** in the same pull request, including status
+  markers such as *Planned* or *Not implemented*.
+- **Repository rules:** a third-party import in the core or the core importing
+  an optional layer, an ADR missing before a semantics change, an edit to
+  `docs/_incoming/`, or unrelated changes mixed into the pull request.
+
+How to report:
+
+- One comment per issue, on the line it concerns: what is wrong, why it
+  matters, and a concrete fix if it is clear.
+- Do not restate the diff, praise, or summarize the pull request.
+- Do not comment on formatting, naming taste or style that Ruff, Pyright or
+  the Markdown lint already enforce.
+- Do not suggest optional refactors or speculative improvements.
+- If nothing meets the bar, say so in one line. An empty review is a good
+  review.
