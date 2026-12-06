@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clockwork Viz — standalone</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #fafafa; color: #222; }
+        header { padding: 12px 18px; border-bottom: 1px solid #ddd; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+        .controls { display: flex; gap: 6px; align-items: center; }
+        .controls button { padding: 5px 12px; border: 1px solid #bbb; background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .controls button:hover { background: #f0f0f0; }
+        #cycle-label { font-variant-numeric: tabular-nums; font-size: 13px; color: #555; min-width: 110px; }
+        main { display: flex; gap: 0; height: calc(100vh - 54px); }
+        #graph { flex: 1; overflow: hidden; }
+        #sidebar { width: 260px; border-left: 1px solid #ddd; padding: 14px; box-sizing: border-box; background: #fff; font-size: 13px; }
+        #sidebar h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #888; margin: 0 0 8px; }
+        #detail { white-space: pre-wrap; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Clockwork Viz</h1>
+        <div class="controls">
+            <button id="btn-reset">⏮ Reset</button>
+            <button id="btn-back">◀ Back</button>
+            <button id="btn-play">▶ Play / Pause</button>
+            <button id="btn-step">Step ▶</button>
+        </div>
+        <span id="cycle-label">Cycle 0</span>
+    </header>
+    <main>
+        <div id="graph"></div>
+        <aside id="sidebar">
+            <h2>Detail</h2>
+            <div id="detail">Loading…</div>
+        </aside>
+    </main>
+    <script type="module" src="/src/standalone.ts"></script>
+</body>
+</html>

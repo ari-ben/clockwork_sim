@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Poetry
+# But since you're building infra likely used as lib → you may omit it.
+# For now, we'll include it in ignore only if you plan to publish as lib.
+# If unsure, **do NOT ignore poetry.lock** → comment out the line below:
+# poetry.lock
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Test / Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.coverage.*
+coverage.xml
+
+# Local config overrides
+*.local
+
+# Logs and databases
+*.log
+*.db
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+

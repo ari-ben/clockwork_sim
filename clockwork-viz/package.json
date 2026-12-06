@@ -1,0 +1,27 @@
+{
+  "name": "clockwork-viz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ELK + D3 renderer for Clockwork hardware simulation visualizations",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "elkjs": "^0.11.1"
+  },
+  "devDependencies": {
+    "@anywidget/vite": "^0.2.2",
+    "@msagl/core": "^1.1.24",
+    "@types/d3": "^7.4.3",
+    "jsdom": "^29.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.1",
+    "vitest": "^4.1.0"
+  }
+}

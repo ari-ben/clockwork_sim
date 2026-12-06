@@ -1,0 +1,103 @@
+/*
+ * Clockwork — ELK + D3 renderer styles.
+ *
+ * Custom properties live on .cw-root (the widget/host container). AnyWidget
+ * has no Shadow DOM, so all classes are prefixed `cw-` to avoid collisions.
+ */
+.cw-root {
+    --cw-bg: #fbfbf9;
+    --cw-border: #d8d8d2;
+    --cw-edge-color: #6a6a6a;
+    --cw-edge-width: 2px;
+    --cw-edge-wired-color: #e07b39;
+    --cw-edge-wired-dash: 6, 4;
+    --cw-edge-label-color: #7a7a7a;
+    --cw-edge-label-size: 10px;
+    --cw-node-stroke: #2b2b2b;
+    --cw-node-stroke-width: 1.4px;
+    --cw-node-label-color: #fff;
+    --cw-node-label-size: 13px;
+    --cw-node-type-color: rgba(255, 255, 255, 0.82);
+    --cw-node-type-size: 10px;
+    --cw-compound-fill: rgba(120, 130, 150, 0.07);
+    --cw-compound-stroke: #9aa3b2;
+    --cw-compound-label: #5a6473;
+    --cw-port-fill: #34495e;
+    --cw-token-bg: #8e44ad;
+    --cw-token-text: #fff;
+    --cw-token-size: 11px;
+}
+
+.cw-graph {
+    background: var(--cw-bg);
+    display: block;
+}
+
+/* Edges */
+.cw-edge {
+    fill: none;
+    stroke: var(--cw-edge-color);
+    stroke-width: var(--cw-edge-width);
+}
+.cw-edge--wired {
+    stroke: var(--cw-edge-wired-color);
+    stroke-dasharray: var(--cw-edge-wired-dash);
+}
+.cw-arrowhead {
+    fill: var(--cw-edge-color);
+}
+.cw-edge-label {
+    text-anchor: middle;
+    font-size: var(--cw-edge-label-size);
+    fill: var(--cw-edge-label-color);
+    pointer-events: none;
+}
+
+/* Nodes — leaf */
+.cw-node-rect {
+    stroke: var(--cw-node-stroke);
+    stroke-width: var(--cw-node-stroke-width);
+}
+.cw-node-label {
+    text-anchor: middle;
+    fill: var(--cw-node-label-color);
+    font-size: var(--cw-node-label-size);
+    font-weight: 600;
+    pointer-events: none;
+}
+.cw-node-type {
+    text-anchor: middle;
+    fill: var(--cw-node-type-color);
+    font-size: var(--cw-node-type-size);
+    pointer-events: none;
+}
+
+/* Nodes — compound (containers) */
+.cw-node-rect--compound {
+    fill: var(--cw-compound-fill);
+    stroke: var(--cw-compound-stroke);
+    stroke-width: 1.2px;
+    stroke-dasharray: 2, 3;
+}
+.cw-node-label--compound {
+    fill: var(--cw-compound-label);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Ports */
+.cw-port {
+    fill: var(--cw-port-fill);
+    stroke: #fff;
+    stroke-width: 0.5px;
+}
+
+/* Animated tokens */
+.cw-token rect {
+    fill: var(--cw-token-bg);
+}
+.cw-token text {
+    fill: var(--cw-token-text);
+    font-size: var(--cw-token-size);
+    font-weight: 700;
+}
