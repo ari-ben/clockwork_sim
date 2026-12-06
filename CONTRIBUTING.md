@@ -60,7 +60,8 @@ installed by `make sync` like the other dev tools. Its rules are in
 `.markdownlint.yaml`, which the VS Code "markdownlint" extension also reads; if
 the two ever disagree, CI is the source of truth. Fix warnings rather than
 suppressing them; configure a rule only where the fix is impossible, and say why
-in the config.
+in the config. `.markdownlintignore` skips `docs/_incoming/`, which holds the
+earlier docs verbatim until they are curated into `docs/`.
 
 ## Dependencies
 

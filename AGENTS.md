@@ -25,3 +25,9 @@ first. In short:
   in the roadmap once the docs are imported).
 - Work that comes up outside the current pull request goes into a GitHub issue,
   not into the pull request.
+- `docs/_incoming/` holds the earlier docs verbatim. It is not authoritative:
+  read it as reference only, never edit it in place, and never link to it. A
+  docs pull request moves one section from there into `docs/`, with
+  corrections, and deletes it from `_incoming/` in the same change.
+- The earlier prototype's code is on the orphan `legacy` branch
+  (`git fetch origin legacy`). It is reference only and is never merged.

@@ -1,0 +1,4 @@
+# Read by rumdl (`make lint-md`) and the VS Code markdownlint extension.
+# docs/_incoming/ holds the earlier docs verbatim, so later diffs show exactly
+# what changed. Each section is linted once it is curated into docs/.
+docs/_incoming/
