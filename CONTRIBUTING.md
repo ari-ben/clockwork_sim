@@ -76,6 +76,9 @@ earlier docs verbatim until they are curated into `docs/`.
   `pyproject.toml`; packages for the example scripts go into `examples`.
 - `uv add --optional <extra> <pkg>` or `uv add --dev <pkg>`; commit the updated
   `uv.lock`.
+- Dependabot (`.github/dependabot.yml`) opens one grouped pull request a week
+  for the Python packages in `uv.lock` and one for the actions CI uses, labelled
+  `dependencies`. Review and merge them like any other pull request.
 
 ## Commit messages
 
