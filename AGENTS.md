@@ -31,6 +31,11 @@ first. In short:
   corrections, and deletes it from `_incoming/` in the same change.
 - The earlier prototype's code is on the orphan `legacy` branch
   (`git fetch origin legacy`). It is reference only and is never merged.
+- `HANDOFF.md` says where the work stands. Read it at the start of a session.
+  Update it in the pull request that changes the state of the work (a step
+  finished, a decision made, a direction changed), not as a separate chore.
+  Keep it short: current state, next step, open decisions, gaps. History
+  belongs in git and issues.
 
 ## Review guidelines
 
