@@ -7,16 +7,11 @@ until it is changed by a pull request.
 
 ## Purpose
 
-Engineers who work on microarchitecture, such as CPU cores, CGRAs or memory
-subsystems, spend a lot of effort explaining mechanisms to each other. A
-newcomer to a team, or a team reviewing a proposed feature, gets diagrams,
-tables, waveforms, pages of text and face-to-face sessions, all made by hand.
-A register renamer or a CGRA memory subsystem typically takes all of these.
-
-Clockwork turns such an explanation into a runnable, visual model. An engineer
-describes the gist of a mechanism in short, readable Python, drives it with
-stimuli, and gets a laid-out, animated view of its structure and of its
-behaviour cycle by cycle, which others can step through, query and change.
+Clockwork makes microarchitecture mechanisms easy to learn and to tinker
+with. An engineer describes the gist of a mechanism in short, readable Python,
+drives it with stimuli, and gets a laid-out, animated view of its structure
+and of its behaviour cycle by cycle, which others can step through, query and
+change.
 
 ## Audience
 
@@ -43,7 +38,7 @@ decisions.
   level of detail the author wants to emphasize. Large designs (Tomasulo,
   coherency, nested page walks) are shown through small, focused models.
 - **Authoring is cheap.** Writing a model and its stimuli must cost less than
-  drawing the diagrams and tables it replaces: small models, explicit wiring,
+  drawing equivalent diagrams and tables by hand: small models, explicit wiring,
   easy stimuli, automatic layout with manual control.
 - **Structure and behaviour are both visible.** The visualization shows the
   structure of a model (modules, nesting, signals, latency) and a run of it
