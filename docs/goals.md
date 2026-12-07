@@ -1,9 +1,8 @@
 # Goals, audience and non-goals
 
 What Clockwork is for, who it serves, and what it deliberately does not try to
-be. Agreed with the maintainer in issue #32 (M0). Other documents, ADRs and
-milestones are judged against it; where they disagree, this document wins
-until it is changed by a pull request.
+be. Other documents, ADRs and milestones are judged against it; where they
+disagree, this document wins until it is changed by a pull request.
 
 ## Purpose
 
