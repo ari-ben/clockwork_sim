@@ -4,12 +4,12 @@ Where the work stands, for whoever picks it up next. Keep it short and
 current; history lives in git, pull requests and issues. AGENTS.md says when to
 update it.
 
-Last updated: 2026-12-06.
+Last updated: 2026-12-07.
 
 ## Current state
 
-- **M1 Skeleton & CI is done** apart from #12 (this note and the move to the
-  Claude project `clockwork_sim`):
+- **M1 Skeleton & CI is done** apart from #24: starting the first session in
+  the Claude project `clockwork_sim`. It covers:
   - repository skeleton, uv, Makefile, CI on Python 3.12 and 3.13;
   - dependency guard (`tests/stdlib_guard.py`): the core is stdlib-only;
   - Markdown lint (rumdl), PR template, CONTRIBUTING, AGENTS.md;
@@ -18,15 +18,35 @@ Last updated: 2026-12-06.
   - Dependabot (weekly, grouped), security updates on;
   - Codex as second reviewer: tested on a pull request with planted defects,
     found 4 of 4 with no false positives (#18).
+- **The prototype review is recorded** in `docs/prototype-review.md`: core
+  bugs, trace and export issues, design suggestions, and docs-versus-code
+  findings, each mapped to the milestone or issue that addresses it.
 - No simulation code exists yet: `src/clockwork_sim/` holds only `__init__.py`.
+
+## Direction
+
+Decided before the rebuild started; ADRs and requirements build on these.
+
+- **Rebuild strategy:** rewrite the kernel (context, clock, signal, module,
+  scheduling, recorder) from scratch, since that is where the prototype's
+  serious bugs were. Port the outer layers (trace, topology, exporters, viz
+  bridge) module by module, fixing their known issues. Bring the TypeScript viz
+  over as it is, once the export format is settled.
+- **Python as an executable spec:** this implementation is educational. A
+  production implementation in Rust, C++ or C# is expected later, so the
+  lasting products are the docs, the ADRs and the tests, including a
+  language-neutral conformance suite of expected traces that the production
+  implementation must reproduce (#25).
+- **Wooozard drives the requirements:** Clockwork is the foundation for
+  Wooozard (CPU core pipeline modeling, paused until Clockwork is ready). Its
+  needs from Clockwork are listed before the timing-model ADRs are frozen (#26).
 
 ## Next step
 
-**#21: record the prototype review** in the repository. Then **M2 Docs
-foundation:** curate requirements and glossary from
-`docs/_incoming/` into `docs/`, one section per pull request, applying the
-prototype review's corrections. Then architecture, then the timing-model ADRs
-(M3).
+**M2 Docs foundation:** #26 (Wooozard's needs), then curate requirements and
+glossary from `docs/_incoming/` into `docs/`, one section per pull request,
+applying the corrections in `docs/prototype-review.md` and the rule for
+comments in issue #28. Then architecture, then the timing-model ADRs (M3).
 
 ## Open decisions
 
@@ -37,13 +57,6 @@ prototype review's corrections. Then architecture, then the timing-model ADRs
 - **#6:** do Signals validate values at runtime (type, width)?
 - **#2:** what the `[export]` extra depends on; preferred: exporters on the
   standard library only.
-
-## Gaps
-
-- **The prototype review is not in the repository yet.** It was done in the
-  Claude chat that set up this repository: the core bugs found by running
-  probes against the old code, and the doc-versus-code mismatches. M2 and the
-  port depend on it, so it needs recording first: #21.
 
 ## Practical notes for Claude sessions
 
