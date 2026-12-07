@@ -8,8 +8,9 @@ Last updated: 2026-12-07.
 
 ## Current state
 
-- **M1 Skeleton & CI is done** apart from #24: starting the first session in
-  the Claude project `clockwork_sim`. It covers:
+- **M1 Skeleton & CI is done** and closed. Work now continues in the Claude
+  project `clockwork_sim`, whose first session started from this file. M1
+  covers:
   - repository skeleton, uv, Makefile, CI on Python 3.12 and 3.13;
   - dependency guard (`tests/stdlib_guard.py`): the core is stdlib-only;
   - Markdown lint (rumdl), PR template, CONTRIBUTING, AGENTS.md;
