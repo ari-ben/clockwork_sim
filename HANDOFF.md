@@ -44,10 +44,20 @@ Decided before the rebuild started; ADRs and requirements build on these.
 
 ## Next step
 
-**M2 Docs foundation:** #26 (Wooozard's needs), then curate requirements and
-glossary from `docs/_incoming/` into `docs/`, one section per pull request,
-applying the corrections in `docs/prototype-review.md` and the rule for
-comments in issue #28. Then architecture, then the timing-model ADRs (M3).
+**M0 Goals & approach**, before any more docs or code. Its answers may change
+what M2–M8 should be.
+
+1. Issue #32: agree on Clockwork's goals, audience and non-goals, in
+   discussion with the maintainer; the other M0 items are judged against it.
+2. Issues #33–#35: hands-on evaluations of PyMTL3 and Konata, and the lessons
+   from existing tools (SystemC, SystemVerilog, gem5, Chisel and others).
+3. Issue #26: Wooozard's needs from Clockwork.
+4. Issue #36: the way of working, with vertical slices so that something runs
+   before earlier steps are polished; adjust the milestones to match.
+
+After M0, the plan was **M2 Docs foundation** (curating `docs/_incoming/` into
+`docs/`, applying `docs/prototype-review.md`) and then the timing-model ADRs
+(M3); #36 decides whether that order stays.
 
 ## Open decisions
 
