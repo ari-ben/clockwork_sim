@@ -21,8 +21,8 @@ first. In short:
   tricks (dynamic `__getattr__` APIs, identity-based behaviour) that a port
   could not reproduce.
 - The earlier prototype is reference material only. Port from it deliberately,
-  module by module, and fix its known issues as you go (they will be recorded
-  in the roadmap once the docs are imported).
+  module by module, and fix its known issues as you go. They are recorded in
+  `docs/prototype-review.md`, each mapped to a milestone or issue.
 - Work that comes up outside the current pull request goes into a GitHub issue,
   not into the pull request.
 - `docs/_incoming/` holds the earlier docs verbatim. It is not authoritative:
