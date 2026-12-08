@@ -22,9 +22,9 @@ In order of priority. When their needs conflict, the earlier one wins.
      stimuli, and adjusts the layout;
    - the **viewer**, who learns: runs, steps, queries and changes the model.
      Some viewers only use the visualization; most can read simple Python.
-2. **Model authors** building larger models on Clockwork, starting with the
-   maintainer and Wooozard (CPU core pipeline modelling). They decide what the
-   kernel must be able to express.
+2. **Model authors** building larger models on Clockwork, such as CPU core
+   pipelines or accelerator datapaths. They decide what the kernel must be able
+   to express.
 3. **Reimplementers** of the successor project (see below), who use the
    documents, ADRs and conformance traces rather than the Python code.
 
@@ -64,7 +64,7 @@ decisions.
   (bundles of signals with directions) and statistics are layers on the
   kernel's public API, which a model need not use. A layer belongs in
   Clockwork if a flagship example or the visualization needs it; otherwise it
-  belongs elsewhere, for example in Wooozard.
+  belongs in the larger model that needs it.
 
 ## Flagship examples
 
