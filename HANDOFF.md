@@ -33,11 +33,13 @@ Decided before the rebuild started; ADRs and requirements build on these.
   serious bugs were. Port the outer layers (trace, topology, exporters, viz
   bridge) module by module, fixing their known issues. Bring the TypeScript viz
   over as it is, once the export format is settled.
-- **Python as an executable spec:** this implementation is educational. A
-  production implementation in Rust, C++ or C# is expected later, so the
-  lasting products are the docs, the ADRs and the tests, including a
-  language-neutral conformance suite of expected traces that the production
-  implementation must reproduce (#25).
+- **Goals, audience and non-goals** are in `docs/goals.md` (#32); everything
+  else is judged against it.
+- **Python as the semantic reference:** a successor in Rust or C# is expected
+  later, as a separate project with its own goals (lowering models to RTL). The
+  lasting products here are the docs, the ADRs and the tests, including a
+  language-neutral conformance suite of expected traces that the successor
+  must reproduce (#25).
 - **Wooozard drives the requirements:** Clockwork is the foundation for
   Wooozard (CPU core pipeline modeling, paused until Clockwork is ready). Its
   needs from Clockwork are listed before the timing-model ADRs are frozen (#26).
@@ -47,8 +49,8 @@ Decided before the rebuild started; ADRs and requirements build on these.
 **M0 Goals & approach**, before any more docs or code. Its answers may change
 what M2–M8 should be.
 
-1. Issue #32: agree on Clockwork's goals, audience and non-goals, in
-   discussion with the maintainer; the other M0 items are judged against it.
+1. Done: goals, audience and non-goals in `docs/goals.md` (#32). Its
+   differences from `docs/_incoming/` are listed there, for M2.
 2. Issues #33–#35: hands-on evaluations of PyMTL3 and Konata, and the lessons
    from existing tools (SystemC, SystemVerilog, gem5, Chisel and others).
 3. Issue #26: Wooozard's needs from Clockwork.
