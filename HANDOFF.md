@@ -74,9 +74,10 @@ After M0, the plan was **M2 Docs foundation** (curating `docs/_incoming/` into
 ## Practical notes for Claude sessions
 
 - Claude acts on GitHub as `ari-ben-machines`, a collaborator with Write
-  access; the maintainer is `ari-ben`. `main` requires one approving review,
-  so a pull request merges only after `ari-ben` approves it. Claude never
-  merges.
+  access; the maintainer is `ari-ben`, the sole code owner
+  (`.github/CODEOWNERS`). `main` requires a code owner's approval and
+  dismisses approvals on a new push, so a pull request merges only after
+  `ari-ben` approves its latest commit.
 - Open pull requests and issues through the REST API (`gh api`); bot commands
   in anything Claude posts (`@codex`, `@dependabot`) are filtered and do not
   run, so the maintainer triggers them.
