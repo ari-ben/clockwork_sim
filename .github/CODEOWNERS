@@ -1,0 +1,3 @@
+# Code owners of clockwork_sim. protect-main requires a code owner's approval,
+# so every pull request needs the maintainer's approval to merge.
+* @ari-ben
