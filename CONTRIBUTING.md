@@ -10,7 +10,8 @@
 - Branch names: `<author>/<topic>`, e.g. `claude/skeleton`, `ari/timing-adrs`.
   Head branches are deleted automatically after merge.
 - Work that comes up but does not belong in the current pull request goes into
-  a GitHub issue, with a label and a milestone.
+  a GitHub issue, with a label, in a slice's milestone or the backlog (see
+  "Issues and milestones").
 
 ## Pull request rules
 
@@ -43,6 +44,49 @@ A step changes documents and code together. A pull request:
 Decisions that set semantics (timing, write and retention rules, advancement,
 clocks) go into an ADR first, in their own pull request, before the code that
 implements them.
+
+## Working in slices
+
+The work is cut into vertical slices, so that something runs end to end at the
+end of every slice rather than one layer being polished before the next
+starts.
+
+- **A slice is a milestone built around one or more examples** from the
+  flagship list in `docs/goals.md`. It takes those examples from requirements
+  through ADRs, code and tests to the visualization, and builds only what they
+  need.
+- **Most of a slice is shared work:** the kernel, the recording format, layout
+  policies, the viewer, and their documents and unit tests, which do not
+  depend on any example. Only the example's model, its end-to-end test and its
+  page in the examples documentation are specific to it.
+- **No special cases for examples.** The core, the layout code and the viewer
+  never test for a particular example. What an example needs becomes a general
+  feature.
+- **Strict first.** Where an ADR leaves a rule open, the slice picks the strict
+  choice (for example, a second write in one cycle is an error), since relaxing
+  a rule later breaks no model. The code enforces every rule with an error
+  that names the module, signal and cycle, and a test covers that error; no
+  rule exists only in the documents.
+- **Documents are curated per slice.** A slice moves the sections of
+  requirements, architecture, design and glossary that describe what it builds
+  or decides from `docs/_incoming/` into `docs/`, corrected. `docs/` describes
+  only what exists or has been decided. What is left in `docs/_incoming/` after
+  the last slice gets one review: curate it, file it as an issue, or drop it.
+- **A slice is done** when its examples run as tests in CI, produce a
+  recording that the viewer shows, its ADRs are accepted, its documents are
+  curated, and its shortcuts are filed as issues.
+- **Checkpoint.** At the end of each slice, `HANDOFF.md` records a short check
+  of the result against `docs/goals.md` and names the next slice, which may
+  change the plan for the slices after it.
+
+### Issues and milestones
+
+- Every open issue belongs to the slice that first needs it, or to the backlog
+  (no milestone). A slice pulls from the backlog when its examples need
+  something.
+- Issues set aside on purpose carry the label `deferred` and stay in the
+  backlog until they are picked up again.
+- Closed milestones keep their closed issues as the record of earlier work.
 
 ## Checks
 
