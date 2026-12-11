@@ -9,6 +9,9 @@ first. In short:
 - Follow the pull request rules in CONTRIBUTING.md: title, description
   template, one concern per pull request, no unrelated refactoring, stated
   assumptions, a `Co-Authored-By:` trailer on every commit.
+- Work is cut into vertical slices ("Working in slices" in CONTRIBUTING.md):
+  shared code with no special cases for examples, strict rules first, and
+  documents curated from `docs/_incoming/` by the slice that needs them.
 - Documents and code change together; an ADR precedes any change to simulation
   semantics.
 - Run `make check` before pushing. It must pass on Python 3.12 and 3.13.
