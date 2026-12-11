@@ -1,5 +1,42 @@
 # Contributing
 
+## Where things live
+
+Work is discussed in conversations, between people or with AI agents; what
+comes out of them lands in the repository. Each kind of information has one
+home:
+
+| What | Where |
+| --- | --- |
+| What holds: goals, requirements, architecture, design | `docs/` |
+| Decisions on semantics, with the alternatives considered | ADRs |
+| Proof that the documents hold | `tests/` |
+| The implementation | `src/` |
+| Where the work stands | `HANDOFF.md` |
+| What comes next | issues and milestones |
+| How the work got here | pull requests and git history |
+
+- **Documents and tests are the source of truth.** The code realizes them.
+  Where code and documents disagree, that is a defect: a pull request fixes
+  whichever is wrong, and neither wins by default.
+- **Decisions land in the repository.** A decision reached in a discussion, an
+  issue thread or an AI agent session goes into the documents, an ADR or
+  `HANDOFF.md` before the issue closes or the work moves on, together with the
+  alternatives rejected and why. A conversation is never the record, and a
+  closed issue is history, not the current truth.
+- **Specifications mark what is free or open.** Each statement in a
+  requirement, design document or ADR is one of three kinds. A statement is
+  required unless it starts with **Free:** or **Open:**, and an ADR lists its
+  free and open points in a section of their own.
+  - *required:* every implementation does it, and tests check it;
+  - *free:* deliberately left to the implementation; any choice is correct,
+    and no test depends on it;
+  - *open:* not decided yet; an implementation does not choose, but raises an
+    issue or an ADR.
+- **Tests come from the specification, not from the implementation.** A test
+  of a rule names the requirement or ADR it checks, so that it can be reviewed
+  against that text rather than against the code.
+
 ## Workflow
 
 - `main` is protected: no direct pushes, no force pushes. Every change arrives

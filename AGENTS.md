@@ -39,6 +39,10 @@ first. In short:
   finished, a decision made, a direction changed), not as a separate chore.
   Keep it short: current state, next step, open decisions, gaps. History
   belongs in git and issues.
+- "Where things live" in CONTRIBUTING.md says where each kind of information
+  belongs. Documents and tests are the source of truth; a decision reached in
+  a discussion lands in the repository. Never settle a point a document marks
+  **Open:**; raise it as an issue or an ADR.
 
 ## Review guidelines
 
@@ -50,7 +54,8 @@ Report only real defects, at P0 or P1 severity:
 - **Correctness:** code that does not do what the pull request says, breaks
   existing behaviour, or fails on an input the code accepts.
 - **Simulation semantics:** anything that changes timing, signal values, write
-  or retention rules, or execution order without an accepted ADR.
+  or retention rules, or execution order without an accepted ADR, or code
+  that settles a point a document marks **Open:**.
 - **Missing tests** for a new code path, including error and guard paths.
 - **Docs that contradict the code** in the same pull request, including status
   markers such as *Planned* or *Not implemented*.
