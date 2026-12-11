@@ -27,7 +27,7 @@ Last updated: 2026-12-11.
   scheduling, recorder) from scratch, since that is where the prototype's
   serious bugs were. Port the outer layers module by module, fixing their known
   issues. The viewer is new; the legacy TypeScript viz is checked for parts
-  worth borrowing.
+  worth borrowing (#44).
 - **Goals, audience and non-goals** are in `docs/goals.md`; everything else is
   judged against it.
 - **Python as the semantic reference:** a successor in Rust or C# is expected
@@ -52,7 +52,7 @@ Last updated: 2026-12-11.
 ## Next step
 
 **S1 Bitonic sorting network**, starting with its plan: the sequence of small
-pull requests that takes the example from ADRs to the viewer.
+pull requests that takes the example from ADRs to the viewer (#42).
 
 ## Open decisions
 
@@ -62,7 +62,7 @@ pull requests that takes the example from ADRs to the viewer.
   of these.
 - **Recording format:** JSON with a JSON Schema as the contract is proposed;
   stable hierarchical ids for every element; layout overrides in a sidecar
-  file. Decided in S1.
+  file. Decided in S1 (#43).
 - **#6:** do Signals validate values at runtime (type, width)? S1.
 - **#2:** what the `[export]` extra depends on; preferred: exporters on the
   standard library only. S2.
