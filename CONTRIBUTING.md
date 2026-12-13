@@ -140,6 +140,10 @@ current state readable without the comments:
   exact text.
 - An issue is not the final record: what it decides still lands in the
   repository (see "Where things live").
+- **An issue closes only when its decisions have landed:** each one is in the
+  documents, an ADR or a follow-up issue. Agreeing on a plan does not close
+  it; a slice's plan issue stays open as the slice's tracker, names in each
+  step the decisions that step carries, and closes when every step is done.
 
 ## Checks
 
