@@ -125,6 +125,22 @@ starts.
   backlog until they are picked up again.
 - Closed milestones keep their closed issues as the record of earlier work.
 
+### Working in an issue
+
+An issue that is discussed over several rounds, such as a plan, keeps its
+current state readable without the comments:
+
+- **The body is the current state.** It says what is agreed now and is edited
+  in place; nobody needs the comments to know where the issue stands.
+- **One body edit per round.** When a round of discussion ends, the body is
+  updated in a single edit, so that the body's "edited" history shows each
+  round as one diff.
+- **Each edit gets a comment** that says in a few lines what changed in the
+  body and why. The comments are the log; the "edited" history holds the
+  exact text.
+- An issue is not the final record: what it decides still lands in the
+  repository (see "Where things live").
+
 ## Checks
 
 | Command | What it runs |
