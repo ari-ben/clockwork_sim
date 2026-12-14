@@ -51,11 +51,11 @@ Last updated: 2026-12-14.
 
 ## Next step
 
-**S1 Bitonic sorting network**, following its plan in #42. The ADR process
-is in place (`docs/adr/`). The big picture comes before the ADRs: next is the
-example spec (`docs/examples/bitonic.md`), then the S1 requirements and an
-architecture overview. Each ADR is then followed by the code that implements
-it.
+**S1 Bitonic sorting network**, following its plan in `docs/plans/s1.md`.
+The ADR process is in place (`docs/adr/`). The big picture comes before the
+ADRs: next is the example spec (`docs/examples/bitonic.md`), then the S1
+requirements and an architecture overview. Each ADR is then followed by the
+code that implements it.
 
 ## Open decisions
 

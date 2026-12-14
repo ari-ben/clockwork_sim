@@ -13,7 +13,8 @@ home:
 | Proof that the documents hold | `tests/` |
 | The implementation | `src/` |
 | Where the work stands | `HANDOFF.md` |
-| What comes next | issues and milestones |
+| What comes next in a slice: scope decisions and steps | `docs/plans/` |
+| Work items, their labels and milestones | issues |
 | How the work got here | pull requests and git history |
 
 - **Documents and tests are the source of truth.** The code realizes them.
@@ -135,25 +136,26 @@ starts.
   backlog until they are picked up again.
 - Closed milestones keep their closed issues as the record of earlier work.
 
-### Working in an issue
+### Plans and issues
 
-An issue that is discussed over several rounds, such as a plan, keeps its
-current state readable without the comments:
+Anything revised over several rounds of discussion, such as a plan, lives in
+the repository and changes through pull requests, so that each change has a
+line diff, review comments on its lines and a place in git history. Issues
+track single items.
 
-- **The body is the current state.** It says what is agreed now and is edited
-  in place; nobody needs the comments to know where the issue stands.
-- **One body edit per round.** When a round of discussion ends, the body is
-  updated in a single edit, so that the body's "edited" history shows each
-  round as one diff.
-- **Each edit gets a comment** that says in a few lines what changed in the
-  body and why. The comments are the log; the "edited" history holds the
-  exact text.
-- An issue is not the final record: what it decides still lands in the
-  repository (see "Where things live").
+- **A slice's plan is a file,** `docs/plans/<slice>.md`, for example
+  `docs/plans/s1.md`. It holds the slice's scope decisions and its steps in
+  order, one pull request per step.
+- **The pull request that does a step ticks it** in the plan, in the same
+  change. A pull request that changes the plan says why in its description.
+- **An issue is one item:** a bug, a task or a question, with a label and a
+  milestone or the backlog. Its body says what is wanted and is edited in
+  place as that becomes clearer; a discussion that needs more than a few
+  rounds moves into a pull request on the documents or the plan.
+- An issue is not the final record: what it decides lands in the repository
+  (see "Where things live").
 - **An issue closes only when its decisions have landed:** each one is in the
-  documents, an ADR or a follow-up issue. Agreeing on a plan does not close
-  it; a slice's plan issue stays open as the slice's tracker, names in each
-  step the decisions that step carries, and closes when every step is done.
+  documents, an ADR, a plan or a follow-up issue.
 
 ## Checks
 
