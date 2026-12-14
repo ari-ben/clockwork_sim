@@ -28,10 +28,11 @@ first. In short:
   `docs/prototype-review.md`, each mapped to a milestone or issue.
 - Work that comes up outside the current pull request goes into a GitHub issue,
   not into the pull request.
-- `docs/_incoming/` holds the earlier docs verbatim. It is not authoritative:
-  read it as reference only, never edit it in place, and never link to it. A
-  docs pull request moves one section from there into `docs/`, with
-  corrections, and deletes it from `_incoming/` in the same change.
+- `docs/_incoming/` holds the part of the earlier docs that is not curated
+  yet. It is not authoritative: read it as reference only and never link to
+  it. A docs pull request moves text from there into `docs/`, with
+  corrections, and removes it from `_incoming/` in the same change; a passage
+  only partly curated is rewritten down to the rest. No other edits.
 - The earlier prototype's code is on the orphan `legacy` branch
   (`git fetch origin legacy`). It is reference only and is never merged.
 - `HANDOFF.md` says where the work stands. Read it at the start of a session.
@@ -61,7 +62,8 @@ Report only real defects, at P0 or P1 severity:
   markers such as *Planned* or *Not implemented*.
 - **Repository rules:** a third-party import in the core or the core importing
   an optional layer, an ADR missing before a semantics change, an edit to
-  `docs/_incoming/`, or unrelated changes mixed into the pull request.
+  `docs/_incoming/` other than removing text curated in the same pull
+  request, or unrelated changes mixed into the pull request.
 
 How to report:
 

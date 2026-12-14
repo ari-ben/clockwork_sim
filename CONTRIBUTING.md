@@ -9,7 +9,7 @@ home:
 | What | Where |
 | --- | --- |
 | What holds: goals, requirements, architecture, design | `docs/` |
-| Decisions on semantics, with the alternatives considered | ADRs |
+| Decisions on semantics, with the alternatives considered | `docs/adr/` |
 | Proof that the documents hold | `tests/` |
 | The implementation | `src/` |
 | Where the work stands | `HANDOFF.md` |
@@ -80,7 +80,8 @@ A step changes documents and code together. A pull request:
 
 Decisions that set semantics (timing, write and retention rules, advancement,
 clocks) go into an ADR first, in their own pull request, before the code that
-implements them.
+implements them. `docs/adr/README.md` describes how an ADR is written and
+accepted.
 
 ## Working in slices
 
@@ -109,6 +110,15 @@ starts.
   or decides from `docs/_incoming/` into `docs/`, corrected. `docs/` describes
   only what exists or has been decided. What is left in `docs/_incoming/` after
   the last slice gets one review: curate it, file it as an issue, or drop it.
+- **`docs/_incoming/` holds only what is not curated yet.** A pull request that
+  curates text removes it from `docs/_incoming/` in the same change, so the
+  diff shows where each removed part went. Where a passage covers both what
+  the pull request curates and something it does not, the pull request
+  rewrites the passage down to the part not yet curated; nothing that is
+  already in `docs/` stays behind.
+- **Curated text drops `<!-- SRC: ... -->` comments.** They point at files of
+  the earlier projects that do not exist here; git history records where the
+  text came from.
 - **A slice is done** when its examples run as tests in CI, produce a
   recording that the viewer shows, its ADRs are accepted, its documents are
   curated, and its shortcuts are filed as issues.
@@ -162,7 +172,7 @@ installed by `make sync` like the other dev tools. Its rules are in
 the two ever disagree, CI is the source of truth. Fix warnings rather than
 suppressing them; configure a rule only where the fix is impossible, and say why
 in the config. `.markdownlintignore` skips `docs/_incoming/`, which holds the
-earlier docs verbatim until they are curated into `docs/`.
+earlier docs until they are curated into `docs/`.
 
 ## Dependencies
 
