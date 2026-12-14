@@ -4,7 +4,7 @@ Where the work stands, for whoever picks it up next. Keep it short and
 current; history lives in git, pull requests and issues. AGENTS.md says when to
 update it.
 
-Last updated: 2026-12-13.
+Last updated: 2026-12-14.
 
 ## Current state
 
@@ -52,7 +52,10 @@ Last updated: 2026-12-13.
 ## Next step
 
 **S1 Bitonic sorting network**, following its plan in #42. The ADR process
-is in place (`docs/adr/`); next is ADR 0001, the execution model and signals.
+is in place (`docs/adr/`). The big picture comes before the ADRs: next is the
+example spec (`docs/examples/bitonic.md`), then the S1 requirements and an
+architecture overview. Each ADR is then followed by the code that implements
+it.
 
 ## Open decisions
 
