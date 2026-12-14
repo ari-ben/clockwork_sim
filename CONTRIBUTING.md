@@ -9,7 +9,7 @@ home:
 | What | Where |
 | --- | --- |
 | What holds: goals, requirements, architecture, design | `docs/` |
-| Decisions on semantics, with the alternatives considered | ADRs in `docs/adr/` |
+| Decisions on semantics, with the alternatives considered | `docs/adr/` |
 | Proof that the documents hold | `tests/` |
 | The implementation | `src/` |
 | Where the work stands | `HANDOFF.md` |
