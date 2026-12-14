@@ -146,6 +146,9 @@ track single items.
 - **A slice's plan is a file,** `docs/plans/<slice>.md`, for example
   `docs/plans/s1.md`. It holds the slice's scope decisions and its steps in
   order, one pull request per step.
+- **A slice starts with its plan pull request,** which adds its file under
+  `docs/plans/`. Until then, the slice's milestone description and issues
+  hold its scope.
 - **The pull request that does a step ticks it** in the plan, in the same
   change. A pull request that changes the plan says why in its description.
 - **An issue is one item:** a bug, a task or a question, with a label and a
