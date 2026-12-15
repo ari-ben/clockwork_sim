@@ -229,6 +229,16 @@ What a learner sees:
 either the units' state in the recording or a comparison in the viewer; the
 recording format decides it (#43).
 
+**Open:** keeping values in view after they pass. With **single**, the sorted
+vector is on the outputs for one cycle and then gives way to the idle vector.
+The viewer could keep it in view, for example as the last vector the sink
+received or as a trail of earlier cycles. This is about display only: signals
+keep no values from one cycle to the next (`docs/plans/s1.md`).
+
+The viewer scope above is a first cut. Once the example runs in the viewer,
+this page, the requirements and the code get a second pass for what is
+missing.
+
 The diagrams on this page draw lanes as lines and each CAS as an arrow. A view
 in that style is an optional step in `docs/plans/s1.md`, not decided.
 
