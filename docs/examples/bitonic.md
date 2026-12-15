@@ -212,7 +212,10 @@ The viewer draws the recording of a run with the grid layout policy:
   lanes in its stage's column, and the network and its stages as boxes around
   their children;
 - the source to the left of the network and the sink to its right;
-- the value of every lane signal in the current cycle, on its wire;
+- the value of every lane signal in the current cycle, kept in view at the
+  writer's port or at the readers' ports until the next write replaces it.
+  **Open:** which of the two. Other aids, such as the value written above the
+  middle of the wire, can come later;
 - each value coloured by a function of the value alone, ordered by magnitude,
   so that equal values share a colour and a sorted column reads as a smooth
   gradient. **Free:** the palette;
@@ -229,11 +232,10 @@ What a learner sees:
 either the units' state in the recording or a comparison in the viewer; the
 recording format decides it (#43).
 
-**Open:** keeping values in view after they pass. With **single**, the sorted
-vector is on the outputs for one cycle and then gives way to the idle vector.
-The viewer could keep it in view, for example as the last vector the sink
-received or as a trail of earlier cycles. This is about display only: signals
-keep no values from one cycle to the next (`docs/plans/s1.md`).
+**Open:** stepping within a cycle: first the units run and write their ports,
+then the written values travel along the wires to the readers' ports. It
+depends on how the kernel schedules a cycle (ADR 0001) and on the recording
+format (#43), and is tracked in #57.
 
 The viewer scope above is a first cut. Once the example runs in the viewer,
 this page, the requirements and the code get a second pass for what is
