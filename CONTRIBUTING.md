@@ -135,6 +135,8 @@ starts.
 - Issues set aside on purpose carry the label `deferred` and stay in the
   backlog until they are picked up again.
 - Closed milestones keep their closed issues as the record of earlier work.
+- A 👍 reaction from the maintainer on an issue's description means it looks
+  good to them as written.
 
 ### Plans and issues
 

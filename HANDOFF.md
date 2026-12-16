@@ -89,3 +89,6 @@ by the code that implements it.
   `gh api -X PUT repos/ari-ben/clockwork_sim/pulls/<n>/update-branch`.
 - Before committing, check that the staged files are exactly the intended
   ones (`git status --short`).
+- Claude is not notified of reactions or issue comments. To see whether an
+  issue's description has the maintainer's 👍 (see "Issues and milestones" in
+  CONTRIBUTING.md), read `gh api repos/ari-ben/clockwork_sim/issues/<n>/reactions`.
