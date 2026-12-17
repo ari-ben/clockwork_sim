@@ -64,7 +64,7 @@ The example uses the textbook form above, with ascending and descending CAS
 units. The diagrams in this section use the textbook notation: lanes run left
 to right and each CAS is an arrow between its two lanes, pointing at the lane
 that receives the larger value. They explain the network; the viewer draws it
-differently (see "What the viewer shows").
+with boxes for units (see "What the viewer shows").
 
 **This is what we go with:**
 
@@ -208,15 +208,20 @@ writes in each cycle:
 
 ## What the viewer shows
 
-The viewer draws the recording of a run with the grid layout policy:
+The viewer draws the recording of a run with the *lanes* layout policy. Every
+lane is a straight row, and each unit sits where its signals are:
 
-- stages as columns, with each CAS a box in its stage's column, and the
-  network and its stages as boxes around their children. A box spanning its
-  two lanes would overlap the other boxes of its stage, so each CAS box takes
-  one row; **Free:** which row (the mock-up below uses the row of its lower
-  lane), decided by the grid layout policy step;
-- wires routed orthogonally: right, up or down, then right again into the
-  next box;
+- each stage is a column, with the network and its stages drawn as boxes
+  around their children;
+- each port sits on the row of the lane its signal runs on, so a CAS box spans
+  from its lower lane to its higher lane;
+- inside a stage, CAS boxes whose lanes overlap are placed side by side in
+  sub-columns, with room between them for the values and the port markers.
+  The policy places the children in the order the model declares them, each in
+  the leftmost sub-column where it overlaps no box already there. That is why
+  stage 4 of the 8-lane network becomes a staircase of four boxes. **Free:** the
+  exact placement rule, settled in the lanes layout step; an author can adjust
+  it later through the layout overrides proposed in #43;
 - the source to the left of the network and the sink to its right;
 - the value of every lane signal in the current cycle, kept in view at the
   writer's port or at the readers' ports until the next write replaces it.
@@ -224,8 +229,30 @@ The viewer draws the recording of a run with the grid layout policy:
   middle of the wire, can come later;
 - each value coloured by a function of the value alone, ordered by magnitude,
   so that equal values share a colour and a sorted column reads as a smooth
-  gradient. **Free:** the palette;
+  gradient. Each wire takes the colour of the value it carries. **Free:** the
+  palette;
 - the current cycle, with steps forward and back.
+
+Nothing in the drawing is specific to this example. Every rule above applies
+to any model drawn with the lanes policy:
+
+- every unit is drawn in the same box style, with its label: text the model
+  gives the unit, here `0↓1` for an ascending CAS of lanes 0 and 1 and `2↑3`
+  for a descending one;
+- an output port is drawn as a small square, an input port as an arrowhead, so
+  every wire runs from a square to an arrowhead;
+- wires are drawn first and boxes on top of them, opaque. A lane that passes a
+  CAS box without connecting to it runs under the box;
+- since every wire runs along its lane, no routing is needed.
+
+A mock-up of the lanes view, for one cycle of **repeated** once the network is
+full. It shows what the viewer is meant to show, not the final sizes or
+palette:
+
+![Mock-up of the lanes view of the 8-lane network: eight horizontal lanes from
+a source box to a sink box, and six stage columns of CAS boxes, each box
+spanning the two lanes it compares, with each value shown at its writer's port
+and each wire coloured by its value.](bitonic-8-lanes-view.svg)
 
 What a learner sees:
 
@@ -246,18 +273,6 @@ format (#43), and is tracked in #57.
 The viewer scope above is a first cut. Once the example runs in the viewer,
 this page, the requirements and the code get a second pass for what is
 missing.
-
-A mock-up of the grid view, for one cycle of **repeated** once the network is
-full. It shows what the viewer is meant to show, not the final layout, port
-placement or palette:
-
-![Mock-up of the grid view of the 8-lane network: a source box, six stage
-columns of four CAS boxes each inside a network box, and a sink box, joined by
-orthogonal wires coloured by the value they carry, with each value shown at
-its writer's port.](bitonic-8-grid-view.svg)
-
-The textbook diagrams above draw lanes as lines and each CAS as an arrow. A
-view in that style is an optional step in `docs/plans/s1.md`, not decided.
 
 ## How it is tested
 
