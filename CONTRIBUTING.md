@@ -162,6 +162,54 @@ track single items.
 - **An issue closes only when its decisions have landed:** each one is in the
   documents, an ADR, a plan or a follow-up issue.
 
+## Reviewing documents
+
+Documents are reviewed with the same care as code. Coding agents build from
+them, and no test checks what they say, so review is the only check on their
+content. This applies to every document under `docs/`; ADRs also follow
+`docs/adr/README.md`.
+
+- **Outline first.** A new document, or a change that adds more than 100
+  lines, starts with an outline pull request: its headings, with one line per
+  section on what the section will say. The sections follow in their own pull
+  requests, each about 150 changed lines of text or less; diagrams do not
+  count.
+- **Shaped in conversation, settled on GitHub.** A section may be drafted and
+  discussed in a conversation, such as a Claude project thread, where it can
+  be read rendered, with its diagrams. Once the maintainer agrees with it
+  there, it goes into a pull request whose description lists the decisions
+  reached and the alternatives rejected, since the conversation is not the
+  record.
+- **Line comments on the pull request** are the final pass. GitHub's rich
+  diff takes no comments; VS Code with the GitHub Pull Requests extension
+  shows the rendered preview (Ctrl+K V) beside the source lines being
+  commented on.
+- **One commit per review round.** The author answers each comment with the
+  commit that addresses it, and the reviewer resolves the thread. No force
+  pushes.
+- **Codex reviews once the content has settled**, just before the maintainer
+  approves, so that it checks the final text.
+- **Merging accepts.** The maintainer approves the latest commit and merges; a
+  merged document is decided. Any later change takes a new pull request, and
+  a change to simulation semantics takes an ADR first.
+
+### Review checklist
+
+- **Exact but readable.** Each statement has one reading, and a reader can
+  follow it without effort: plain prose, examples, tables and diagrams, never
+  the style of a language standard.
+- **Required, free or open.** Each statement is one of the three kinds (see
+  "Where things live"), and nothing settles a point another document marks
+  **Open:**.
+- **Consistent.** No contradiction with other documents or the code; status
+  markers such as *Planned* are true; each term means one thing throughout
+  and is defined where it first appears.
+- **Only what exists or is decided.** No links into `docs/_incoming/`, and
+  text curated from there is removed from it in the same pull request.
+- **Diagrams** are committed as SVG, render on GitHub and in VS Code, and
+  match the text.
+- **`make lint-md` passes.**
+
 ## Checks
 
 | Command | What it runs |

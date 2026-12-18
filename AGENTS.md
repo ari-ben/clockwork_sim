@@ -14,6 +14,9 @@ first. In short:
   documents curated from `docs/_incoming/` by the slice that needs them.
 - Documents and code change together; an ADR precedes any change to simulation
   semantics.
+- Documents are reviewed like code: outline first for more than 100 lines,
+  then small pull requests checked against the review checklist. See
+  "Reviewing documents" in CONTRIBUTING.md.
 - Run `make check` before pushing. It must pass on Python 3.12 and 3.13.
 - The core is stdlib-only. Third-party packages are allowed only in the
   subpackages `clockwork_sim.analysis` and `clockwork_sim.export`, and the core
@@ -60,6 +63,10 @@ Report only real defects, at P0 or P1 severity:
 - **Missing tests** for a new code path, including error and guard paths.
 - **Docs that contradict the code** in the same pull request, including status
   markers such as *Planned* or *Not implemented*.
+- **Document defects** against the review checklist in CONTRIBUTING.md: a
+  statement with more than one reading, a passage a reader would likely
+  misread, a contradiction with another document, or a diagram that disagrees
+  with the text.
 - **Repository rules:** a third-party import in the core or the core importing
   an optional layer, an ADR missing before a semantics change, an edit to
   `docs/_incoming/` other than removing text curated in the same pull
