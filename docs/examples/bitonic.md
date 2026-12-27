@@ -91,6 +91,14 @@ show the value on each lane between stages:
 ![The vector 5 2 7 3 8 1 6 4 passing through the six stages of the 8-lane
 network and leaving as 1 2 3 4 5 6 7 8.](bitonic-8-example.svg)
 
+At 16 lanes, the pattern is easier to see. In each phase, the ascending and
+descending blocks double in size, and the first stage of each phase spans
+twice as many lanes as before:
+
+![The 16-lane bitonic network in textbook form: ten stages in four phases,
+with ascending and descending blocks of 2, 4 and 8 lanes, and one ascending
+block of 16 in the last phase.](bitonic-16-textbook.svg)
+
 **This was decided against:** the all-ascending form. Every CAS is ascending;
 instead, the first step of each phase compares lane i with its mirror in its
 block of 2^p lanes. It sorts the same inputs with the same number of stages and
