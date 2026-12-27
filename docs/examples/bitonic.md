@@ -103,17 +103,58 @@ lanes.](bitonic-8-all-ascending.svg)
 
 ## Parameters
 
-k of at least 1 gives 2^k lanes; tested at 4 and 8 lanes.
+- **k**, an integer of at least 1, giving n = 2^k lanes. A k below 1 is an
+  error when the network is built.
+- **Free:** the largest k supported.
+- The end-to-end test runs k = 2, 3 and 4 (4, 8 and 16 lanes). At 16 lanes the
+  pattern is easiest to see: the ascending and descending blocks double in size
+  from one phase to the next (see "Form").
 
 ## Structure
 
-Source, network > stages > CAS units, and sink, and which unit writes and reads
-each set of lane signals. Ports and ids are left **Open:** for ADR 0002.
+Everything in the model is a unit:
+
+- a **source**, which writes the n input lanes every cycle;
+- the **network**, which holds the k **phase** units; phase p holds p
+  **stage** units, and each stage holds n/2 **CAS** units;
+- a **sink**, which reads the n output lanes every cycle and writes nothing.
+
+Units are named by their place in the hierarchy. Phases are numbered from 1,
+stages from 1 within their phase, and CAS units from 0 within their stage, in
+the order of their lower lane. So *stage 2.1* is the first stage of phase 2,
+and *CAS 2.1.0* is the first CAS of that stage. Where only the order through
+the network matters, as in the tables on this page, stages are also numbered 1
+to S in that order: stage 2.1 of the 4-lane network is its stage 2.
+
+![The 4-lane example: a source, a network holding phase 1 (stage 1.1) and
+phase 2 (stages 2.1 and 2.2), each stage holding two CAS units, and a
+sink.](bitonic-4-structure.svg)
+
+Lane signals connect the units. There are S + 1 sets of n lane signals, where
+S = k(k+1)/2 is the number of stages:
+
+| Lane signals | Written by | Read by |
+| --- | --- | --- |
+| set 0, the network's inputs | the source | the CAS units of stage 1 |
+| set s, for 1 <= s < S | the CAS units of stage s | the CAS units of stage s + 1 |
+| set S, the network's outputs | the CAS units of stage S | the sink |
+
+Each lane signal has exactly one writer: the source, for set 0, or else the CAS
+of its stage that covers the lane.
+
+- **Open:** how signals reach the units inside the network, phases and stages,
+  which ports each unit has, whether the network, phase and stage units do
+  anything beyond holding their children, and the ids of units and signals.
+  ADR 0002 decides these, following the hierarchy decision in
+  `docs/plans/s1.md`. The names on this page are for reading only.
 
 ## Values
 
-Plain integers, with initial value 0. The value range is left **Open:** for
-ADR 0003.
+- Lane values are integers. The network sorts the values themselves; nothing
+  else is attached to a value.
+- Every lane signal has the initial value 0.
+- **Open:** the range of values, and whether a signal checks it. ADR 0003
+  decides this (#6).
 
 ## Behaviour over time
 
@@ -129,7 +170,7 @@ cycle are left **Open:**.
 
 ## How it is tested
 
-The end-to-end checks at 4 and 8 lanes.
+The end-to-end checks at 4, 8 and 16 lanes.
 
 ## Related networks
 

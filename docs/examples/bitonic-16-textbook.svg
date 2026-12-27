@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="592" viewBox="0 0 830 592" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="830" height="592" fill="#ffffff"/>
+<text x="415.0" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">Bitonic sorting network, 16 lanes: textbook form</text>
+<rect x="103" y="46" width="64" height="490" rx="6" fill="#eef3fb"/>
+<text x="135.0" y="40" text-anchor="middle" fill="#1f2933">phase 1</text>
+<rect x="173" y="46" width="134" height="490" rx="6" fill="#fbf3e8"/>
+<text x="240.0" y="40" text-anchor="middle" fill="#1f2933">phase 2</text>
+<rect x="313" y="46" width="204" height="490" rx="6" fill="#eef7ee"/>
+<text x="415.0" y="40" text-anchor="middle" fill="#1f2933">phase 3</text>
+<rect x="523" y="46" width="274" height="490" rx="6" fill="#f5eefa"/>
+<text x="660.0" y="40" text-anchor="middle" fill="#1f2933">phase 4</text>
+<line x1="70" y1="75" x2="830" y2="75" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="79" text-anchor="end" fill="#1f2933">lane 0</text>
+<line x1="70" y1="105" x2="830" y2="105" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="109" text-anchor="end" fill="#1f2933">lane 1</text>
+<line x1="70" y1="135" x2="830" y2="135" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="139" text-anchor="end" fill="#1f2933">lane 2</text>
+<line x1="70" y1="165" x2="830" y2="165" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="169" text-anchor="end" fill="#1f2933">lane 3</text>
+<line x1="70" y1="195" x2="830" y2="195" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="199" text-anchor="end" fill="#1f2933">lane 4</text>
+<line x1="70" y1="225" x2="830" y2="225" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="229" text-anchor="end" fill="#1f2933">lane 5</text>
+<line x1="70" y1="255" x2="830" y2="255" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="259" text-anchor="end" fill="#1f2933">lane 6</text>
+<line x1="70" y1="285" x2="830" y2="285" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="289" text-anchor="end" fill="#1f2933">lane 7</text>
+<line x1="70" y1="315" x2="830" y2="315" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="319" text-anchor="end" fill="#1f2933">lane 8</text>
+<line x1="70" y1="345" x2="830" y2="345" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="349" text-anchor="end" fill="#1f2933">lane 9</text>
+<line x1="70" y1="375" x2="830" y2="375" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="379" text-anchor="end" fill="#1f2933">lane 10</text>
+<line x1="70" y1="405" x2="830" y2="405" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="409" text-anchor="end" fill="#1f2933">lane 11</text>
+<line x1="70" y1="435" x2="830" y2="435" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="439" text-anchor="end" fill="#1f2933">lane 12</text>
+<line x1="70" y1="465" x2="830" y2="465" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="469" text-anchor="end" fill="#1f2933">lane 13</text>
+<line x1="70" y1="495" x2="830" y2="495" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="499" text-anchor="end" fill="#1f2933">lane 14</text>
+<line x1="70" y1="525" x2="830" y2="525" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="60" y="529" text-anchor="end" fill="#1f2933">lane 15</text>
+<text x="135" y="558" text-anchor="middle" fill="#1f2933">stage 1</text>
+<line x1="135.0" y1="75" x2="135.0" y2="105" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="135.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="135.0,105 129.0,94 141.0,94" fill="#1f6feb"/>
+<line x1="135.0" y1="165" x2="135.0" y2="135" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="135.0" cy="165" r="4.5" fill="#c4432b"/>
+<polygon points="135.0,135 129.0,146 141.0,146" fill="#c4432b"/>
+<line x1="135.0" y1="195" x2="135.0" y2="225" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="135.0" cy="195" r="4.5" fill="#1f6feb"/>
+<polygon points="135.0,225 129.0,214 141.0,214" fill="#1f6feb"/>
+<line x1="135.0" y1="285" x2="135.0" y2="255" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="135.0" cy="285" r="4.5" fill="#c4432b"/>
+<polygon points="135.0,255 129.0,266 141.0,266" fill="#c4432b"/>
+<line x1="135.0" y1="315" x2="135.0" y2="345" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="135.0" cy="315" r="4.5" fill="#1f6feb"/>
+<polygon points="135.0,345 129.0,334 141.0,334" fill="#1f6feb"/>
+<line x1="135.0" y1="405" x2="135.0" y2="375" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="135.0" cy="405" r="4.5" fill="#c4432b"/>
+<polygon points="135.0,375 129.0,386 141.0,386" fill="#c4432b"/>
+<line x1="135.0" y1="435" x2="135.0" y2="465" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="135.0" cy="435" r="4.5" fill="#1f6feb"/>
+<polygon points="135.0,465 129.0,454 141.0,454" fill="#1f6feb"/>
+<line x1="135.0" y1="525" x2="135.0" y2="495" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="135.0" cy="525" r="4.5" fill="#c4432b"/>
+<polygon points="135.0,495 129.0,506 141.0,506" fill="#c4432b"/>
+<text x="205" y="558" text-anchor="middle" fill="#1f2933">stage 2</text>
+<line x1="199.0" y1="75" x2="199.0" y2="135" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="199.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="199.0,135 193.0,124 205.0,124" fill="#1f6feb"/>
+<line x1="211.0" y1="105" x2="211.0" y2="165" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="211.0" cy="105" r="4.5" fill="#1f6feb"/>
+<polygon points="211.0,165 205.0,154 217.0,154" fill="#1f6feb"/>
+<line x1="199.0" y1="255" x2="199.0" y2="195" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="199.0" cy="255" r="4.5" fill="#c4432b"/>
+<polygon points="199.0,195 193.0,206 205.0,206" fill="#c4432b"/>
+<line x1="211.0" y1="285" x2="211.0" y2="225" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="211.0" cy="285" r="4.5" fill="#c4432b"/>
+<polygon points="211.0,225 205.0,236 217.0,236" fill="#c4432b"/>
+<line x1="199.0" y1="315" x2="199.0" y2="375" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="199.0" cy="315" r="4.5" fill="#1f6feb"/>
+<polygon points="199.0,375 193.0,364 205.0,364" fill="#1f6feb"/>
+<line x1="211.0" y1="345" x2="211.0" y2="405" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="211.0" cy="345" r="4.5" fill="#1f6feb"/>
+<polygon points="211.0,405 205.0,394 217.0,394" fill="#1f6feb"/>
+<line x1="199.0" y1="495" x2="199.0" y2="435" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="199.0" cy="495" r="4.5" fill="#c4432b"/>
+<polygon points="199.0,435 193.0,446 205.0,446" fill="#c4432b"/>
+<line x1="211.0" y1="525" x2="211.0" y2="465" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="211.0" cy="525" r="4.5" fill="#c4432b"/>
+<polygon points="211.0,465 205.0,476 217.0,476" fill="#c4432b"/>
+<text x="275" y="558" text-anchor="middle" fill="#1f2933">stage 3</text>
+<line x1="275.0" y1="75" x2="275.0" y2="105" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="275.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="275.0,105 269.0,94 281.0,94" fill="#1f6feb"/>
+<line x1="275.0" y1="135" x2="275.0" y2="165" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="275.0" cy="135" r="4.5" fill="#1f6feb"/>
+<polygon points="275.0,165 269.0,154 281.0,154" fill="#1f6feb"/>
+<line x1="275.0" y1="225" x2="275.0" y2="195" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="275.0" cy="225" r="4.5" fill="#c4432b"/>
+<polygon points="275.0,195 269.0,206 281.0,206" fill="#c4432b"/>
+<line x1="275.0" y1="285" x2="275.0" y2="255" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="275.0" cy="285" r="4.5" fill="#c4432b"/>
+<polygon points="275.0,255 269.0,266 281.0,266" fill="#c4432b"/>
+<line x1="275.0" y1="315" x2="275.0" y2="345" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="275.0" cy="315" r="4.5" fill="#1f6feb"/>
+<polygon points="275.0,345 269.0,334 281.0,334" fill="#1f6feb"/>
+<line x1="275.0" y1="375" x2="275.0" y2="405" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="275.0" cy="375" r="4.5" fill="#1f6feb"/>
+<polygon points="275.0,405 269.0,394 281.0,394" fill="#1f6feb"/>
+<line x1="275.0" y1="465" x2="275.0" y2="435" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="275.0" cy="465" r="4.5" fill="#c4432b"/>
+<polygon points="275.0,435 269.0,446 281.0,446" fill="#c4432b"/>
+<line x1="275.0" y1="525" x2="275.0" y2="495" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="275.0" cy="525" r="4.5" fill="#c4432b"/>
+<polygon points="275.0,495 269.0,506 281.0,506" fill="#c4432b"/>
+<text x="345" y="558" text-anchor="middle" fill="#1f2933">stage 4</text>
+<line x1="327.0" y1="75" x2="327.0" y2="195" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="327.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="327.0,195 321.0,184 333.0,184" fill="#1f6feb"/>
+<line x1="339.0" y1="105" x2="339.0" y2="225" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="339.0" cy="105" r="4.5" fill="#1f6feb"/>
+<polygon points="339.0,225 333.0,214 345.0,214" fill="#1f6feb"/>
+<line x1="351.0" y1="135" x2="351.0" y2="255" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="351.0" cy="135" r="4.5" fill="#1f6feb"/>
+<polygon points="351.0,255 345.0,244 357.0,244" fill="#1f6feb"/>
+<line x1="363.0" y1="165" x2="363.0" y2="285" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="363.0" cy="165" r="4.5" fill="#1f6feb"/>
+<polygon points="363.0,285 357.0,274 369.0,274" fill="#1f6feb"/>
+<line x1="327.0" y1="435" x2="327.0" y2="315" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="327.0" cy="435" r="4.5" fill="#c4432b"/>
+<polygon points="327.0,315 321.0,326 333.0,326" fill="#c4432b"/>
+<line x1="339.0" y1="465" x2="339.0" y2="345" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="339.0" cy="465" r="4.5" fill="#c4432b"/>
+<polygon points="339.0,345 333.0,356 345.0,356" fill="#c4432b"/>
+<line x1="351.0" y1="495" x2="351.0" y2="375" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="351.0" cy="495" r="4.5" fill="#c4432b"/>
+<polygon points="351.0,375 345.0,386 357.0,386" fill="#c4432b"/>
+<line x1="363.0" y1="525" x2="363.0" y2="405" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="363.0" cy="525" r="4.5" fill="#c4432b"/>
+<polygon points="363.0,405 357.0,416 369.0,416" fill="#c4432b"/>
+<text x="415" y="558" text-anchor="middle" fill="#1f2933">stage 5</text>
+<line x1="409.0" y1="75" x2="409.0" y2="135" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="409.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="409.0,135 403.0,124 415.0,124" fill="#1f6feb"/>
+<line x1="421.0" y1="105" x2="421.0" y2="165" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="421.0" cy="105" r="4.5" fill="#1f6feb"/>
+<polygon points="421.0,165 415.0,154 427.0,154" fill="#1f6feb"/>
+<line x1="409.0" y1="195" x2="409.0" y2="255" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="409.0" cy="195" r="4.5" fill="#1f6feb"/>
+<polygon points="409.0,255 403.0,244 415.0,244" fill="#1f6feb"/>
+<line x1="421.0" y1="225" x2="421.0" y2="285" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="421.0" cy="225" r="4.5" fill="#1f6feb"/>
+<polygon points="421.0,285 415.0,274 427.0,274" fill="#1f6feb"/>
+<line x1="409.0" y1="375" x2="409.0" y2="315" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="409.0" cy="375" r="4.5" fill="#c4432b"/>
+<polygon points="409.0,315 403.0,326 415.0,326" fill="#c4432b"/>
+<line x1="421.0" y1="405" x2="421.0" y2="345" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="421.0" cy="405" r="4.5" fill="#c4432b"/>
+<polygon points="421.0,345 415.0,356 427.0,356" fill="#c4432b"/>
+<line x1="409.0" y1="495" x2="409.0" y2="435" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="409.0" cy="495" r="4.5" fill="#c4432b"/>
+<polygon points="409.0,435 403.0,446 415.0,446" fill="#c4432b"/>
+<line x1="421.0" y1="525" x2="421.0" y2="465" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="421.0" cy="525" r="4.5" fill="#c4432b"/>
+<polygon points="421.0,465 415.0,476 427.0,476" fill="#c4432b"/>
+<text x="485" y="558" text-anchor="middle" fill="#1f2933">stage 6</text>
+<line x1="485.0" y1="75" x2="485.0" y2="105" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="485.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="485.0,105 479.0,94 491.0,94" fill="#1f6feb"/>
+<line x1="485.0" y1="135" x2="485.0" y2="165" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="485.0" cy="135" r="4.5" fill="#1f6feb"/>
+<polygon points="485.0,165 479.0,154 491.0,154" fill="#1f6feb"/>
+<line x1="485.0" y1="195" x2="485.0" y2="225" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="485.0" cy="195" r="4.5" fill="#1f6feb"/>
+<polygon points="485.0,225 479.0,214 491.0,214" fill="#1f6feb"/>
+<line x1="485.0" y1="255" x2="485.0" y2="285" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="485.0" cy="255" r="4.5" fill="#1f6feb"/>
+<polygon points="485.0,285 479.0,274 491.0,274" fill="#1f6feb"/>
+<line x1="485.0" y1="345" x2="485.0" y2="315" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="485.0" cy="345" r="4.5" fill="#c4432b"/>
+<polygon points="485.0,315 479.0,326 491.0,326" fill="#c4432b"/>
+<line x1="485.0" y1="405" x2="485.0" y2="375" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="485.0" cy="405" r="4.5" fill="#c4432b"/>
+<polygon points="485.0,375 479.0,386 491.0,386" fill="#c4432b"/>
+<line x1="485.0" y1="465" x2="485.0" y2="435" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="485.0" cy="465" r="4.5" fill="#c4432b"/>
+<polygon points="485.0,435 479.0,446 491.0,446" fill="#c4432b"/>
+<line x1="485.0" y1="525" x2="485.0" y2="495" stroke="#c4432b" stroke-width="2.5"/>
+<circle cx="485.0" cy="525" r="4.5" fill="#c4432b"/>
+<polygon points="485.0,495 479.0,506 491.0,506" fill="#c4432b"/>
+<text x="555" y="558" text-anchor="middle" fill="#1f2933">stage 7</text>
+<line x1="513.0" y1="75" x2="513.0" y2="315" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="513.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="513.0,315 507.0,304 519.0,304" fill="#1f6feb"/>
+<line x1="525.0" y1="105" x2="525.0" y2="345" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="525.0" cy="105" r="4.5" fill="#1f6feb"/>
+<polygon points="525.0,345 519.0,334 531.0,334" fill="#1f6feb"/>
+<line x1="537.0" y1="135" x2="537.0" y2="375" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="537.0" cy="135" r="4.5" fill="#1f6feb"/>
+<polygon points="537.0,375 531.0,364 543.0,364" fill="#1f6feb"/>
+<line x1="549.0" y1="165" x2="549.0" y2="405" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="549.0" cy="165" r="4.5" fill="#1f6feb"/>
+<polygon points="549.0,405 543.0,394 555.0,394" fill="#1f6feb"/>
+<line x1="561.0" y1="195" x2="561.0" y2="435" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="561.0" cy="195" r="4.5" fill="#1f6feb"/>
+<polygon points="561.0,435 555.0,424 567.0,424" fill="#1f6feb"/>
+<line x1="573.0" y1="225" x2="573.0" y2="465" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="573.0" cy="225" r="4.5" fill="#1f6feb"/>
+<polygon points="573.0,465 567.0,454 579.0,454" fill="#1f6feb"/>
+<line x1="585.0" y1="255" x2="585.0" y2="495" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="585.0" cy="255" r="4.5" fill="#1f6feb"/>
+<polygon points="585.0,495 579.0,484 591.0,484" fill="#1f6feb"/>
+<line x1="597.0" y1="285" x2="597.0" y2="525" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="597.0" cy="285" r="4.5" fill="#1f6feb"/>
+<polygon points="597.0,525 591.0,514 603.0,514" fill="#1f6feb"/>
+<text x="625" y="558" text-anchor="middle" fill="#1f2933">stage 8</text>
+<line x1="607.0" y1="75" x2="607.0" y2="195" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="607.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="607.0,195 601.0,184 613.0,184" fill="#1f6feb"/>
+<line x1="619.0" y1="105" x2="619.0" y2="225" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="619.0" cy="105" r="4.5" fill="#1f6feb"/>
+<polygon points="619.0,225 613.0,214 625.0,214" fill="#1f6feb"/>
+<line x1="631.0" y1="135" x2="631.0" y2="255" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="631.0" cy="135" r="4.5" fill="#1f6feb"/>
+<polygon points="631.0,255 625.0,244 637.0,244" fill="#1f6feb"/>
+<line x1="643.0" y1="165" x2="643.0" y2="285" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="643.0" cy="165" r="4.5" fill="#1f6feb"/>
+<polygon points="643.0,285 637.0,274 649.0,274" fill="#1f6feb"/>
+<line x1="607.0" y1="315" x2="607.0" y2="435" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="607.0" cy="315" r="4.5" fill="#1f6feb"/>
+<polygon points="607.0,435 601.0,424 613.0,424" fill="#1f6feb"/>
+<line x1="619.0" y1="345" x2="619.0" y2="465" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="619.0" cy="345" r="4.5" fill="#1f6feb"/>
+<polygon points="619.0,465 613.0,454 625.0,454" fill="#1f6feb"/>
+<line x1="631.0" y1="375" x2="631.0" y2="495" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="631.0" cy="375" r="4.5" fill="#1f6feb"/>
+<polygon points="631.0,495 625.0,484 637.0,484" fill="#1f6feb"/>
+<line x1="643.0" y1="405" x2="643.0" y2="525" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="643.0" cy="405" r="4.5" fill="#1f6feb"/>
+<polygon points="643.0,525 637.0,514 649.0,514" fill="#1f6feb"/>
+<text x="695" y="558" text-anchor="middle" fill="#1f2933">stage 9</text>
+<line x1="689.0" y1="75" x2="689.0" y2="135" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="689.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="689.0,135 683.0,124 695.0,124" fill="#1f6feb"/>
+<line x1="701.0" y1="105" x2="701.0" y2="165" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="701.0" cy="105" r="4.5" fill="#1f6feb"/>
+<polygon points="701.0,165 695.0,154 707.0,154" fill="#1f6feb"/>
+<line x1="689.0" y1="195" x2="689.0" y2="255" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="689.0" cy="195" r="4.5" fill="#1f6feb"/>
+<polygon points="689.0,255 683.0,244 695.0,244" fill="#1f6feb"/>
+<line x1="701.0" y1="225" x2="701.0" y2="285" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="701.0" cy="225" r="4.5" fill="#1f6feb"/>
+<polygon points="701.0,285 695.0,274 707.0,274" fill="#1f6feb"/>
+<line x1="689.0" y1="315" x2="689.0" y2="375" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="689.0" cy="315" r="4.5" fill="#1f6feb"/>
+<polygon points="689.0,375 683.0,364 695.0,364" fill="#1f6feb"/>
+<line x1="701.0" y1="345" x2="701.0" y2="405" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="701.0" cy="345" r="4.5" fill="#1f6feb"/>
+<polygon points="701.0,405 695.0,394 707.0,394" fill="#1f6feb"/>
+<line x1="689.0" y1="435" x2="689.0" y2="495" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="689.0" cy="435" r="4.5" fill="#1f6feb"/>
+<polygon points="689.0,495 683.0,484 695.0,484" fill="#1f6feb"/>
+<line x1="701.0" y1="465" x2="701.0" y2="525" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="701.0" cy="465" r="4.5" fill="#1f6feb"/>
+<polygon points="701.0,525 695.0,514 707.0,514" fill="#1f6feb"/>
+<text x="765" y="558" text-anchor="middle" fill="#1f2933">stage 10</text>
+<line x1="765.0" y1="75" x2="765.0" y2="105" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="75" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,105 759.0,94 771.0,94" fill="#1f6feb"/>
+<line x1="765.0" y1="135" x2="765.0" y2="165" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="135" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,165 759.0,154 771.0,154" fill="#1f6feb"/>
+<line x1="765.0" y1="195" x2="765.0" y2="225" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="195" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,225 759.0,214 771.0,214" fill="#1f6feb"/>
+<line x1="765.0" y1="255" x2="765.0" y2="285" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="255" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,285 759.0,274 771.0,274" fill="#1f6feb"/>
+<line x1="765.0" y1="315" x2="765.0" y2="345" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="315" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,345 759.0,334 771.0,334" fill="#1f6feb"/>
+<line x1="765.0" y1="375" x2="765.0" y2="405" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="375" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,405 759.0,394 771.0,394" fill="#1f6feb"/>
+<line x1="765.0" y1="435" x2="765.0" y2="465" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="435" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,465 759.0,454 771.0,454" fill="#1f6feb"/>
+<line x1="765.0" y1="495" x2="765.0" y2="525" stroke="#1f6feb" stroke-width="2.5"/>
+<circle cx="765.0" cy="495" r="4.5" fill="#1f6feb"/>
+<polygon points="765.0,525 759.0,514 771.0,514" fill="#1f6feb"/>
+<text x="70" y="580" fill="#1f2933" font-size="12">Each arrow is a compare-and-swap; it points at the lane that receives the larger value.</text>
+</svg>
