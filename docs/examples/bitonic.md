@@ -10,23 +10,96 @@ CONTRIBUTING.md).
 
 ## What a learner takes away
 
-A fixed wiring of compare-and-swap units sorts any input; depth is latency; a
-pipelined network holds one vector per stage.
+- A sorting network is a fixed wiring of compare-and-swap units. The same
+  units compare the same lanes whatever the input, so the topology alone sorts
+  any input.
+- Depth is latency. A network of 2^k lanes has k(k+1)/2 stages, and with one
+  stage per cycle a vector takes that many cycles to come out sorted.
+- A pipelined network holds one vector per stage. A new vector can enter every
+  cycle, and vectors in flight do not interfere.
 
 ## The network
 
-Lanes, compare-and-swap (CAS) units, stages and phases, defined in plain words.
+The network sorts n = 2^k integer values, one per *lane*. Lanes are numbered 0
+to n - 1, and the output is sorted ascending: lane 0 gets the smallest value.
+
+A *compare-and-swap unit* (CAS) reads the values of two lanes, a lower lane and
+a higher one. It writes the smaller value to one of them and the larger value
+to the other. An *ascending* CAS writes the smaller value to the lower lane; a
+*descending* CAS writes it to the higher lane.
+
+A *stage* is a column of n/2 CAS units that together cover every lane exactly
+once.
+
+| k | Lanes, n = 2^k | Stages, k(k+1)/2 | CAS units per stage, n/2 | CAS units in all, n/2 · k(k+1)/2 |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 1 | 1 | 1 |
+| 2 | 4 | 3 | 2 | 6 |
+| 3 | 8 | 6 | 4 | 24 |
+| 4 | 16 | 10 | 8 | 80 |
+
+Which lanes a stage pairs, and in which direction, is up to the stage. The two
+stages below are both valid stages of 8 lanes, though neither is from the
+bitonic network:
+
+![Two stages of 8 lanes, each in its own coloured column, each with four CAS
+arrows that together cover every lane once.](bitonic-8-stage.svg)
+
+The number of stages, k(k+1)/2, comes from the phases. A *phase* is a run of
+stages, and the network has k of them. Phase p takes pairs of sorted runs of
+length 2^(p-1), sorted in opposite directions (together, a *bitonic*
+sequence), and turns them into sorted runs of length 2^p, again in alternating
+directions. Phase p has p stages, so the k phases give 1 + 2 + ... + k =
+k(k+1)/2 stages. The last phase leaves one ascending run.
 
 ### Schedule
 
-Which lanes each stage compares, and in which direction, with a table of sizes
-and a worked 4-lane table.
+For phase p = 1, ..., k, and within it for step q = p, p - 1, ..., 1, there is
+one stage. In that stage, for every lane i whose bit q - 1 is 0, a CAS compares
+lane i with lane i + 2^(q-1). It is ascending if bit p of i is 0, and
+descending otherwise. Bits are numbered from 0, the least significant. In the
+last phase every CAS is ascending.
+
+Within a stage, CAS units are numbered from 0 in the order of their lower lane.
+
+The 4-lane network, with one vector worked through it:
+
+| Stage | Phase, step | CAS units (lower, higher, direction) | Lanes 0-3 after it |
+| --- | --- | --- | --- |
+| input | | | 7, 3, 2, 9 |
+| 1 | 1, 1 | (0, 1, asc), (2, 3, desc) | 3, 7, 9, 2 |
+| 2 | 2, 2 | (0, 2, asc), (1, 3, asc) | 3, 2, 9, 7 |
+| 3 | 2, 1 | (0, 1, asc), (2, 3, asc) | 2, 3, 7, 9 |
 
 ### Form
 
-The textbook form with descending units (chosen) and the all-ascending form
-(decided against), each drawn at 8 lanes, and one vector worked through the
-chosen form.
+The example uses the textbook form described above, with ascending and
+descending CAS units. The diagrams use the textbook notation: lanes run left to
+right, and each CAS is an arrow between its two lanes, pointing at the lane that
+receives the larger value. They explain the network; the viewer draws it with
+boxes for units (see "What the viewer shows").
+
+**This is what we go with:**
+
+![The 8-lane bitonic network in textbook form: six stages in three phases.
+Blue arrows point down (ascending), red arrows point up
+(descending).](bitonic-8-textbook.svg)
+
+The same network with one vector, 5 2 7 3 8 1 6 4, worked through it. The boxes
+show the value on each lane between stages:
+
+![The vector 5 2 7 3 8 1 6 4 passing through the six stages of the 8-lane
+network and leaving as 1 2 3 4 5 6 7 8.](bitonic-8-example.svg)
+
+**This was decided against:** the all-ascending form. Every CAS is ascending;
+instead, the first step of each phase compares lane i with its mirror in its
+block of 2^p lanes. It sorts the same inputs with the same number of stages and
+units, but the bitonic sequences are hidden in the wiring. The textbook form is
+the one most references draw, and its CAS direction is visible.
+
+![The 8-lane bitonic network in the all-ascending form: all arrows point down,
+and the first stage of each phase pairs mirrored
+lanes.](bitonic-8-all-ascending.svg)
 
 ## Parameters
 
