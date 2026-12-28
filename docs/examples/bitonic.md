@@ -138,6 +138,11 @@ to S in that order: stage 2.1 of the 4-lane network is its stage 2.
 phase 2 (stages 2.1 and 2.2), each stage holding two CAS units, and a
 sink.](bitonic-4-structure.svg)
 
+The diagram shows only which unit holds which. It is not how the viewer draws
+the network: there, each lane stays a straight row, and each CAS is a box
+stretched between its two lanes, like the vertical connectors in the textbook
+diagrams above (see "What the viewer shows").
+
 Lane signals connect the units. There are S + 1 sets of n lane signals, where
 S = k(k+1)/2 is the number of stages:
 

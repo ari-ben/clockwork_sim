@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330" font-family="Helvetica, Arial, sans-serif" font-size="13">
 <rect width="820" height="330" fill="#ffffff"/>
-<text x="410.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">Structure of the 4-lane example: units inside units</text>
+<text x="410.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2933">Structure of the 4-lane example: which unit holds which</text>
 <rect x="20" y="125" width="80" height="90" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
 <text x="60.0" y="175.0" text-anchor="middle" fill="#1f2933" font-weight="bold">source</text>
 <rect x="140" y="46" width="542" height="250" rx="6" fill="#f7f9fb" stroke="#1f2933" stroke-width="1.5"/>
@@ -31,5 +31,5 @@
 <text x="762.0" y="175.0" text-anchor="middle" fill="#1f2933" font-weight="bold">sink</text>
 <line x1="100" y1="170" x2="132" y2="170" stroke="#1f2933" stroke-width="2"/><polygon points="140,170 131,165 131,175" fill="#1f2933"/>
 <line x1="682" y1="170" x2="714" y2="170" stroke="#1f2933" stroke-width="2"/><polygon points="722,170 713,165 713,175" fill="#1f2933"/>
-<text x="20" y="318" fill="#1f2933" font-size="12">Names are phase.stage.CAS: stage 2.1 is the first stage of phase 2. Arrows show lane signals entering and leaving the network.</text>
+<text x="20" y="318" fill="#1f2933" font-size="12">Containment only, not the viewer layout. Names are phase.stage.CAS: stage 2.1 is the first stage of phase 2.</text>
 </svg>
