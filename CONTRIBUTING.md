@@ -47,6 +47,15 @@ home:
   the story and is worth keeping.
 - Branch names: `<author>/<topic>`, e.g. `claude/skeleton`, `ari/timing-adrs`.
   Head branches are deleted automatically after merge.
+- **Updating a branch that is behind `main`:** merge `main` into it, with the
+  "Update branch" button or `git merge`; never rebase or force-push a branch
+  under review. A rebase rewrites the commits a reviewer has already seen, so
+  "changes since your last review" and the one commit per review round no
+  longer line up. A squash merge keeps the merge commit off `main`. The one
+  exception is a pull request landed with rebase and merge, where a merge
+  commit would break the linear history: rebase it once, after the review has
+  settled and before the final approval. Any push dismisses an approval, so
+  update the branch before approving, not after.
 - Work that comes up but does not belong in the current pull request goes into
   a GitHub issue, with a label, in a slice's milestone or the backlog (see
   "Issues and milestones").
