@@ -171,9 +171,70 @@ of its stage that covers the lane.
 
 ## Behaviour over time
 
-One stage per cycle, so a vector comes out sorted S cycles later; the idle
-vector; the **single** and **repeated** stimulus patterns, with 4-lane cycle
-tables.
+Every lane signal has latency 1: a value written in one cycle is read in the
+next. The source writes a vector every cycle; each stage reads the previous set
+of lanes and writes its own. So a vector the source writes in cycle c is on the
+network's outputs, sorted, in cycle c + S, and the sink reads it in cycle
+c + S + 1.
+
+There is no valid signal. A cycle with nothing to sort sends the *idle vector*:
+every lane at its initial value, 0. Since every signal starts at 0, the
+network's state before the first write looks as if idle vectors had been sent.
+So from the first cycle on, the outputs in cycle t are the sorted vector the
+source wrote in cycle t - S, and the first S cycles of output are idle vectors.
+
+A run lasts a fixed number of cycles, set when the run is started by the
+script or test that runs the model. By default it is just long enough for the
+last vector that is not idle to reach the sink: c + S + 2 cycles for **single**
+(see "Stimulus patterns"), and S + 2 for **repeated**, which leaves the full
+network one cycle to spare. The model never stops a run by itself.
+**Free:** how the number of cycles is given.
+
+The tables below number cycles from 0; ADR 0001 fixes the numbering. What this
+page requires is the offset of one cycle per stage.
+
+### Stimulus patterns
+
+The source supports two named patterns, each taking one vector:
+
+- **single:** the vector in cycle c, and the idle vector in every other cycle.
+  The vector moves one column per cycle through the idle background.
+- **repeated:** the same vector in every cycle. Once the network is full, each
+  stage holds the vector at a different point of the sort, so one cycle shows
+  the whole sort, and a value's colour traces its route across the columns.
+
+In the viewer, **repeated** is easier to follow than the tables below: the
+vector fills the network one stage per cycle, and each stage it has reached
+then keeps the same values in every cycle. The picture holds still, and the eye
+can follow each value as the CAS units move it from lane to lane.
+
+Demonstration vectors avoid 0, since a 0 would look like part of the idle
+vector. The test also feeds the source a different vector in every cycle.
+
+**Free:** how a stimulus is written in code. A general stimuli API is S2 scope.
+
+The 4-lane network (S = 3) with the vector 7 3 2 9, showing the lanes each unit
+writes in each cycle:
+
+**single**, with c = 1:
+
+| Cycle | Source | Stage 1 (1.1) | Stage 2 (2.1) | Stage 3 (2.2), outputs |
+| --- | --- | --- | --- | --- |
+| 0 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 |
+| 1 | 7 3 2 9 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 |
+| 2 | 0 0 0 0 | 3 7 9 2 | 0 0 0 0 | 0 0 0 0 |
+| 3 | 0 0 0 0 | 0 0 0 0 | 3 2 9 7 | 0 0 0 0 |
+| 4 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 2 3 7 9 |
+| 5 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 |
+
+**repeated:**
+
+| Cycle | Source | Stage 1 (1.1) | Stage 2 (2.1) | Stage 3 (2.2), outputs |
+| --- | --- | --- | --- | --- |
+| 0 | 7 3 2 9 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 |
+| 1 | 7 3 2 9 | 3 7 9 2 | 0 0 0 0 | 0 0 0 0 |
+| 2 | 7 3 2 9 | 3 7 9 2 | 3 2 9 7 | 0 0 0 0 |
+| 3 | 7 3 2 9 | 3 7 9 2 | 3 2 9 7 | 2 3 7 9 |
 
 ## What the viewer shows
 
