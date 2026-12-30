@@ -183,6 +183,13 @@ network's state before the first write looks as if idle vectors had been sent.
 So from the first cycle on, the outputs in cycle t are the sorted vector the
 source wrote in cycle t - S, and the first S cycles of output are idle vectors.
 
+A run lasts a fixed number of cycles, set when the run is started by the
+script or test that runs the model. By default it is just long enough for the
+last vector that is not idle to reach the sink: c + S + 2 cycles for **single**
+(see "Stimulus patterns"), and S + 2 for **repeated**, which leaves the full
+network one cycle to spare. The model never stops a run by itself.
+**Free:** how the number of cycles is given.
+
 The tables below number cycles from 0; ADR 0001 fixes the numbering. What this
 page requires is the offset of one cycle per stage.
 
