@@ -4,10 +4,6 @@
 builds (`docs/plans/s1.md`). The slice's last step updates this page to match
 the code and removes this line.
 
-*Outline.* Each section below says in one line what it will hold. The sections
-are filled in by their own pull requests ("Reviewing documents" in
-CONTRIBUTING.md).
-
 ## What a learner takes away
 
 - A sorting network is a fixed wiring of compare-and-swap units. The same
@@ -306,7 +302,8 @@ What a learner sees:
 The viewer shows one cycle at a time, with steps forward and back and a play
 control. It steps through the cycles of the recording, from cycle 0 to the
 last one. At the last cycle, stepping forward and play are disabled; stepping
-back always works. Extending a run is backlog work (#68).
+back works from every cycle after the first. Extending a run is backlog work
+(#68).
 
 **Open:** highlighting the CAS units that swapped in the current cycle. It
 needs either the units' state in the recording or a comparison in the viewer;
@@ -323,8 +320,64 @@ missing.
 
 ## How it is tested
 
-The end-to-end checks at 4, 8 and 16 lanes.
+The tests cover the model, the layout, the recording and the viewer.
+
+**The model.** The end-to-end test runs 4, 8 and 16 lanes (k = 2, 3 and 4):
+
+- the source writes a different vector in every cycle, including repeated
+  values and negative ones; the outputs in each cycle t ≥ S are the sorted
+  vector the source wrote in cycle t − S;
+- the outputs of the first S cycles are idle vectors;
+- with **single**, the outputs are the sorted vector in exactly one cycle and
+  the idle vector in all others;
+- by default, a run lasts long enough for the last vector that is not idle to
+  reach the sink, and no longer;
+- the network has k phases, phase p has p stages, each stage has n/2 CAS
+  units, and each stage covers every lane exactly once;
+- a broken variant, with one CAS moved to other lanes, fails to sort at least
+  one input the test gives it. This shows that the topology alone does the
+  sorting.
+
+**The layout**, at 4, 8 and 16 lanes, checked on the geometry the lanes policy
+computes:
+
+- every port of a lane signal lies on that lane's row, and every wire is one
+  straight horizontal segment, so nothing is routed;
+- each CAS box spans exactly from its lower lane to its higher lane;
+- boxes in one sub-column never overlap; stage 3.1 of the 8-lane network takes
+  four sub-columns;
+- each CAS box lies inside its stage box, each stage inside its phase, and
+  each phase inside the network; stages run left to right in order, with the
+  source on the left and the sink on the right;
+- each CAS label is worked out from its wiring: `0↓1` when the smaller value
+  goes to lane 0.
+
+**The recording.** A run's recording holds the value of every lane signal in
+every cycle, equal to what the model computed, for as many cycles as the run
+lasted.
+
+**The viewer**, on the recording of a run:
+
+- it draws one box per unit and one value per lane signal, showing the value
+  of the current cycle;
+- equal values get the same colour, colours follow the order of the values,
+  and wires all share one neutral colour;
+- stepping forward and back changes the cycle shown, one cycle at a time. At
+  the last cycle, stepping forward and play are disabled; at cycle 0, stepping
+  back is disabled. Play advances one cycle at a time and stops at the end;
+- **Free:** how the viewer is tested (DOM checks, screenshots compared with a
+  committed reference, or both), chosen in the viewer setup step (#88).
+
+The points this page leaves **Open:**, the swap highlight and stepping within
+a cycle, get their tests once they are decided.
 
 ## Related networks
 
-Odd-even mergesort (#54) and the all-ascending form.
+Not part of S1:
+
+- **Batcher's odd-even mergesort** builds a sorting network from the same CAS
+  unit, with the same depth and fewer units (19 instead of 24 at 8 lanes).
+  Placed beside this example, it shows that two wirings can sort with the same
+  latency at different cost. It is a backlog issue (#54).
+- **The all-ascending form** of the bitonic network, shown above, was decided
+  against for this example.

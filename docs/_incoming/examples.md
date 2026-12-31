@@ -53,9 +53,6 @@ be frozen alongside it.
 
 ### 2.2 Sorting networks
 
-- **Bitonic sort** — a fixed topology of compare-and-swap modules in the
-  characteristic butterfly pattern. The topology *is* the proof of correctness;
-  colour-code values by magnitude and watch them sort.
 - **Batcher's odd-even mergesort** — side by side with bitonic, comparator count
   against depth is the standard teaching moment.
 - **Odd-even merge sort** — a different wiring pattern over the same
