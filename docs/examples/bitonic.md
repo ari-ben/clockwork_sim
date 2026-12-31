@@ -4,10 +4,6 @@
 builds (`docs/plans/s1.md`). The slice's last step updates this page to match
 the code and removes this line.
 
-*Outline.* Each section below says in one line what it will hold. The sections
-are filled in by their own pull requests ("Reviewing documents" in
-CONTRIBUTING.md).
-
 ## What a learner takes away
 
 - A sorting network is a fixed wiring of compare-and-swap units. The same
@@ -323,8 +319,29 @@ missing.
 
 ## How it is tested
 
-The end-to-end checks at 4, 8 and 16 lanes.
+The end-to-end test runs 4, 8 and 16 lanes (k = 2, 3 and 4):
+
+- the source writes a different vector in every cycle, including repeated
+  values and negative ones; the outputs in each cycle t ≥ S are the sorted
+  vector the source wrote in cycle t − S;
+- the outputs of the first S cycles are idle vectors;
+- with **single**, the outputs are the sorted vector in exactly one cycle and
+  the idle vector in all others;
+- by default, a run lasts long enough for the last vector that is not idle to
+  reach the sink, and no longer;
+- the network has k phases, phase p has p stages, each stage has n/2 CAS
+  units, and each stage covers every lane exactly once;
+- a broken variant, with one CAS moved to other lanes, fails to sort at least
+  one input the test gives it. This shows that the topology alone does the
+  sorting.
 
 ## Related networks
 
-Odd-even mergesort (#54) and the all-ascending form.
+Not part of S1:
+
+- **Batcher's odd-even mergesort** builds a sorting network from the same CAS
+  unit, with the same depth and fewer units (19 instead of 24 at 8 lanes).
+  Placed beside this example, it shows that two wirings can sort with the same
+  latency at different cost. It is a backlog issue (#54).
+- **The all-ascending form** of the bitonic network, shown above, was decided
+  against for this example.
