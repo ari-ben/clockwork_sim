@@ -162,6 +162,9 @@ track single items.
   hold its scope.
 - **The pull request that does a step ticks it** in the plan, in the same
   change. A pull request that changes the plan says why in its description.
+- **A pull request that does a step, or changes the plan, carries the slice's
+  milestone,** so that the milestone page lists the work done in the slice
+  without an issue per step.
 - **An issue is one item:** a bug, a task or a question, with a label and a
   milestone or the backlog. Its body says what is wanted and is edited in
   place as that becomes clearer; a discussion that needs more than a few
