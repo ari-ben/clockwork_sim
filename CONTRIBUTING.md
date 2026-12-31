@@ -162,9 +162,19 @@ track single items.
   hold its scope.
 - **The pull request that does a step ticks it** in the plan, in the same
   change. A pull request that changes the plan says why in its description.
-- **A pull request that does a step, or changes the plan, carries the slice's
-  milestone,** so that the milestone page lists the work done in the slice
-  without an issue per step.
+- **Every step has an issue,** even a thin one: a title, a line pointing to
+  the step in the plan, a label and the slice's milestone. The plan names the
+  issue next to its step. The details stay in the plan and the documents, not
+  in the issue.
+- **A step done in several pull requests gets sub-issues,** one for each
+  pull request, under the step's issue. GitHub then shows the step's progress
+  as sub-issues close. A step done in one pull request needs none.
+- **Every pull request links its issue and milestone.** Its description says
+  "Closes #N" for the issue it finishes, or "Part of #N" for an issue it
+  only advances, and it carries the slice's milestone. A pull request with a
+  sub-issue closes the sub-issue and is part of the step's issue. The milestone
+  page then lists the slice's pull requests, and each issue lists the pull
+  requests that worked on it.
 - **An issue is one item:** a bug, a task or a question, with a label and a
   milestone or the backlog. Its body says what is wanted and is edited in
   place as that becomes clearer; a discussion that needs more than a few
