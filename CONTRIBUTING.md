@@ -166,15 +166,20 @@ track single items.
   the step in the plan, a label and the slice's milestone. The plan names the
   issue next to its step. The details stay in the plan and the documents, not
   in the issue.
-- **A step done in several pull requests gets sub-issues,** one for each
-  pull request, under the step's issue. GitHub then shows the step's progress
-  as sub-issues close. A step done in one pull request needs none.
+- **Sub-issues when the parts are worth tracking.** A step done in two or
+  three pull requests needs none: each says "Part of #N" and the last says
+  "Closes #N". Give a step sub-issues, one per part, when it is split into
+  many pull requests up front, such as a document's outline and sections, or
+  when a part might move to another milestone or be dropped. GitHub then
+  shows the step's progress as they close.
 - **Every pull request links its issue and milestone.** Its description says
   "Closes #N" for the issue it finishes, or "Part of #N" for an issue it
   only advances, and it carries the slice's milestone. A pull request with a
   sub-issue closes the sub-issue and is part of the step's issue. The milestone
   page then lists the slice's pull requests, and each issue lists the pull
-  requests that worked on it.
+  requests that worked on it. An issue that closes without a pull request,
+  such as a question answered or an item dropped, gets a closing comment that
+  says why or where the answer landed.
 - **An issue is one item:** a bug, a task or a question, with a label and a
   milestone or the backlog. Its body says what is wanted and is edited in
   place as that becomes clearer; a discussion that needs more than a few
