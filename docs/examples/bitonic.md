@@ -238,9 +238,88 @@ writes in each cycle:
 
 ## What the viewer shows
 
-The lanes view and its generic drawing rules, with the lanes mock-up (chosen)
-and the box grid (decided against). The swap highlight and stepping inside a
-cycle are left **Open:**.
+The viewer draws the recording of a run with the *lanes* layout policy. Every
+lane is a straight row, and each unit sits where its signals are:
+
+- each stage is a column, and the network, its phases and its stages are drawn
+  as boxes around their children;
+- each port sits on the row of the lane its signal runs on, so a CAS box spans
+  from its lower lane to its higher lane;
+- inside a stage, CAS boxes whose lanes overlap are placed side by side in
+  sub-columns, with room between them for the values and the port markers.
+  The policy places the children in the order the model declares them, each in
+  the leftmost sub-column where it overlaps no box already there. That is why
+  stage 3.1 of the 8-lane network becomes a staircase of four boxes. **Free:**
+  the exact placement rule, which the lanes layout step settles; an author can
+  adjust it later through the layout overrides proposed in #43;
+- the source to the left of the network and the sink to its right;
+- the value of every lane signal in the current cycle, kept in view at the
+  writer's port or at the readers' ports until the next write replaces it.
+  **Open:** which of the two. Other aids, such as the value written above the
+  middle of the wire, can come later;
+- each value coloured by a function of the value alone, ordered by magnitude,
+  so that equal values share a colour and a sorted column reads as a smooth
+  gradient. Only the values are coloured; wires are drawn in one neutral
+  colour, since a lane stays where it is while the values move across lanes.
+  **Free:** the palette.
+
+Nothing in the drawing is specific to this example. Every rule above applies
+to any model drawn with the lanes policy:
+
+- every unit is drawn in the same box style, with its label: text the model
+  gives the unit, here `0↓1` for an ascending CAS of lanes 0 and 1 and `2↑3`
+  for a descending one;
+- an output port is drawn as a small square and an input port as an
+  arrowhead, so every wire runs from a square to an arrowhead;
+- wires are drawn first, with opaque boxes on top. A lane that passes a CAS
+  box without connecting to it runs under the box;
+- since every wire runs along its lane, no routing is needed.
+
+**This is what we go with:** a mock-up of the lanes view for one cycle of
+**repeated**, once the network is full. It shows what the viewer is meant to
+show, not the final sizes or palette.
+
+![Mock-up of the lanes view of the 8-lane network: eight grey horizontal lanes
+from a source box to a sink box, three phase boxes holding six stage columns of
+CAS boxes, each box spanning the two lanes it compares, and each value shown as
+a coloured token at its writer's port.](bitonic-8-lanes-view.svg)
+
+**This was decided against:** a grid of boxes, with each unit as an ordinary
+box and wires routed between them. In the bitonic network nearly every wire
+changes lane between stages, so in a grid nearly every wire bends, and a
+learner cannot follow them. A box view with a router comes in S2, for the
+examples that need it.
+
+![Rejected mock-up of a grid view of the 8-lane network: CAS boxes on a regular
+grid, one column per stage and one row per CAS, with nearly every wire bending
+between columns.](bitonic-8-grid-view.svg)
+
+What a learner sees:
+
+- with **single**, a coloured vector entering on the left and moving one
+  column per cycle, its colours ending up in order on the right;
+- with **repeated**, the whole sort at once: every column holds the vector at
+  its own stage, and each colour can be followed across the columns.
+
+### Stepping
+
+The viewer shows one cycle at a time, with steps forward and back and a play
+control. It steps through the cycles of the recording, from cycle 0 to the
+last one. At the last cycle, stepping forward and play are disabled; stepping
+back always works. Extending a run is backlog work (#68).
+
+**Open:** highlighting the CAS units that swapped in the current cycle. It
+needs either the units' state in the recording or a comparison in the viewer;
+the recording format decides it (#43).
+
+**Open:** stepping within a cycle: first the units run and write their ports,
+then the written values travel along the wires to the readers' ports. It
+depends on how the kernel schedules a cycle (ADR 0001) and on the recording
+format (#43), and is tracked in #57.
+
+The viewer scope above is a first cut. Once the example runs in the viewer,
+this page, the requirements and the code get a second pass for what is
+missing.
 
 ## How it is tested
 
